@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BörsenBoss – Aktien-Simulation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1f2240;--muted:#6b6f95;--green:#00c853;--red:#ff4d6d;--blue:#3a86ff;--purple:#9d4edd;--yellow:#ffbe0b;--orange:#ff8a1c;--pink:#ff5cc8}
 *{box-sizing:border-box}
@@ -20,11 +20,280 @@ small,.muted{color:var(--muted)}
 .pos{color:var(--green)}.neg{color:var(--red)}
 
 /* Header */
-.top{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.top{display:flex;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap}
 .logo{width:44px;height:44px;background:var(--yellow);border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);display:grid;place-items:center;font-size:24px;transform:rotate(-7deg)}
 h1{margin:0;font-size:28px;font-weight:700;color:#fff;letter-spacing:.5px;text-shadow:2px 2px 0 var(--ink),-2px 2px 0 var(--ink),2px -2px 0 var(--ink),-2px -2px 0 var(--ink),0 5px 0 var(--ink)}
 .daypill{background:#fff;border:3px solid var(--ink);border-radius:999px;padding:5px 12px;box-shadow:0 3px 0 var(--ink);font-weight:700}
 .spacer{flex:1}
+/* ===== Shop im Spielhallen-Look ===== */
+:root{--nv:#0d1b3d;--ol:2px 2px 0 #0d1b3d,-2px 2px 0 #0d1b3d,2px -2px 0 #0d1b3d,-2px -2px 0 #0d1b3d,0 3px 0 #0d1b3d}
+.rbxShop{width:min(96vw,660px);max-height:92vh;display:flex;flex-direction:column;background:#2b78e4;border:4px solid var(--nv);border-radius:14px;box-shadow:0 8px 0 var(--nv),0 24px 60px rgba(0,0,0,.45);overflow:hidden}
+.rbxHead{display:flex;align-items:center;gap:10px;padding:8px 10px;background:radial-gradient(circle,rgba(255,255,255,.2) 3px,transparent 4px) 0 0/18px 18px,#1d5fc4;border-bottom:4px solid var(--nv)}
+.rbxHead .t{font-size:26px;font-weight:700;color:#fff;text-shadow:var(--ol)}
+.rbxDia{font-weight:700;color:var(--nv);background:#fff;border:3px solid var(--nv);border-radius:999px;padding:2px 12px;box-shadow:0 3px 0 var(--nv)}
+.rbxX{margin-left:auto;width:40px;height:40px;border-radius:8px;background:linear-gradient(#ff6b6b,#e01e1e);border:3px solid #fff;outline:3px solid var(--nv);color:#fff;font:700 22px/1 inherit;cursor:pointer;box-shadow:0 4px 0 var(--nv);text-shadow:0 2px 0 var(--nv)}
+.rbxTabs{display:flex;gap:6px;padding:8px 10px 0;background:#1d5fc4}
+.rbxTabs button{flex:1;font:inherit;font-weight:700;font-size:15px;color:#fff;background:#4b95f5;border:3px solid var(--nv);border-bottom:none;border-radius:10px 10px 0 0;padding:7px 4px 5px;cursor:pointer;text-shadow:0 2px 0 var(--nv)}
+.rbxTabs button.on{background:#2b78e4;padding-bottom:9px;margin-bottom:-4px}
+.rbxBody{padding:12px 10px;overflow:auto;display:grid;gap:12px;border-top:4px solid var(--nv);background:#2b78e4}
+.rbxRow{display:flex;align-items:center;gap:12px;padding:10px 12px;border:3px solid var(--nv);border-radius:12px;background:var(--g);box-shadow:0 4px 0 var(--nv),inset 0 3px 0 rgba(255,255,255,.35);position:relative;cursor:pointer;transition:transform .1s}
+.rbxRow:hover{transform:translateY(-2px)}
+.rbxRow .info{flex:1;min-width:0}
+.rbxRow .nm{font-size:22px;font-weight:700;color:#fff;text-shadow:var(--ol);line-height:1.1}
+.rbxRow .ds{font-size:13px;font-weight:700;color:#fff;text-shadow:0 2px 0 var(--nv),1px 0 0 var(--nv),-1px 0 0 var(--nv);margin-top:4px}
+.rbxRow .ds b{color:#ffe14d;display:inline}
+.rbxRow .tag{position:absolute;top:-11px;right:14px;font-size:11px;font-weight:700;background:#ffd60a;border:2px solid var(--nv);border-radius:6px;padding:0 7px;color:var(--nv)}
+.rbxPrice{font:inherit;font-weight:700;font-size:18px;color:#fff;background:linear-gradient(#6ee86e,#1fae1f);border:3px solid var(--nv);border-radius:10px;padding:6px 14px;box-shadow:0 4px 0 var(--nv),inset 0 2px 0 rgba(255,255,255,.5);text-shadow:0 2px 0 var(--nv);white-space:nowrap;cursor:pointer}
+.rbxPrice:disabled{filter:grayscale(.85) brightness(.85);cursor:not-allowed}
+.rbxPrice.poor{background:linear-gradient(#ff8a8a,#d33)}
+.rbxNote{color:#fff;font-weight:700;text-shadow:0 2px 0 var(--nv);font-size:14px;margin:0}
+.packArt{--w:66px;width:var(--w);aspect-ratio:.68;position:relative;flex:none;border-radius:7px;background:var(--pg);border:3px solid var(--nv);box-shadow:0 4px 0 var(--nv);overflow:hidden;display:grid;place-items:center}
+.packArt::before,.packArt .crB{content:'';position:absolute;left:0;right:0;top:0;height:8%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 3px,rgba(255,255,255,.3) 3px 6px);z-index:2}
+.packArt .crB{top:auto;bottom:0}
+.packArt::after{content:'';position:absolute;inset:-60%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.6) 50%,transparent 58%);animation:shine 3.2s linear infinite;z-index:1}
+@keyframes shine{from{transform:translateX(-55%)}to{transform:translateX(55%)}}
+.packArt .ring{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;border:calc(var(--w)*.03) solid rgba(255,255,255,.55);box-shadow:0 0 calc(var(--w)*.12) rgba(255,255,255,.6)}
+.packArt .em{position:relative;font-size:calc(var(--w)*.44);filter:drop-shadow(0 3px 0 rgba(0,0,0,.35));z-index:1;margin-bottom:12%}
+.packArt .pn{position:absolute;bottom:12%;left:2px;right:2px;text-align:center;font-family:'Orbitron','Fredoka',sans-serif;font-weight:900;font-size:calc(var(--w)*.13);color:#fff;text-shadow:var(--ol);z-index:3;line-height:1}
+.clsGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.clsCard{position:relative;background:#fff;border:3px solid var(--nv);border-radius:12px;box-shadow:0 4px 0 var(--nv);padding:8px;text-align:center;overflow:hidden}
+.clsCard::before{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:var(--rc)}
+.clsCard .ce{font-size:34px;margin-top:4px}
+.clsCard .cn{font-weight:700;font-size:15px;color:var(--nv)}
+.clsCard .cr{font-size:11px;font-weight:700;color:var(--rc)}
+.clsCard .cv{font-size:12px;color:#444;margin-top:3px}
+.clsCard .lv{color:#f5b400;font-size:13px;letter-spacing:1px}
+.clsCard .cnt{position:absolute;top:8px;right:6px;font-size:11px;font-weight:700;background:var(--nv);color:#fff;border-radius:6px;padding:0 5px}
+.clsCard.locked{background:#cfd8ea}
+.clsCard.locked .ce{filter:brightness(0) opacity(.35)}
+.clsCard.secret{background:linear-gradient(135deg,#fff0fb,#f0f4ff,#effff6)}
+.boniBox{background:#fff;border:3px solid var(--nv);border-radius:12px;box-shadow:0 4px 0 var(--nv);padding:10px 12px}
+.boniBox h4{margin:0 0 6px;color:var(--nv)}
+.boniBox .bl{display:flex;flex-wrap:wrap;gap:6px}
+.boniBox .bl span{background:#e8f7e8;border:2px solid #1fae1f;color:#137a13;border-radius:8px;padding:1px 8px;font-weight:700;font-size:13px}
+/* Pack öffnen */
+#packOpen{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;
+ background:repeating-radial-gradient(circle at 50% 42%,rgba(255,255,255,.035) 0 40px,transparent 40px 80px),radial-gradient(circle at 50% 42%,#5a2a7a 0%,#2a1240 45%,#120822 100%)}
+#packOpen.hidden{display:none}
+#packOpen .rays{position:absolute;left:50%;top:42%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 8deg,transparent 8deg 20deg);animation:spin 40s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+#packOpen .poTitle{position:relative;font-size:clamp(28px,5vw,46px);font-weight:700;color:#fff;text-shadow:var(--ol);text-align:center;margin:0}
+#packOpen .poX{position:absolute;top:16px;right:16px;z-index:3}
+#packOpen .poDia{position:absolute;top:20px;left:16px;z-index:3}
+#packOpen .stage{position:relative;display:grid;place-items:center;min-height:min(46vh,380px)}
+#packOpen .stage .packArt{--w:min(42vw,220px);animation:hover 2.6s ease-in-out infinite;box-shadow:0 0 0 3px var(--nv),0 0 60px rgba(255,214,10,.45),0 14px 0 var(--nv)}
+#packOpen .pedestal{width:min(60vw,300px);height:10px;border-radius:4px;background:#ff3d7f;box-shadow:0 0 18px #ff3d7f;margin-top:16px}
+#packOpen .pedestal+.pedestal{width:min(50vw,250px);margin-top:8px;opacity:.7}
+@keyframes hover{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+#packOpen .stage .packArt.shake{animation:shake .09s linear infinite}
+@keyframes shake{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-5px,2px) rotate(-3deg)}50%{transform:translate(4px,-3px) rotate(2deg)}75%{transform:translate(-3px,-2px) rotate(-2deg)}100%{transform:translate(5px,2px) rotate(3deg)}}
+#packOpen .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5}
+#packOpen .flash.go{animation:flash .6s ease-out}
+@keyframes flash{0%{opacity:0}15%{opacity:.95}100%{opacity:0}}
+#packOpen .poBar{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;padding:0 12px}
+#packOpen .poCount{display:flex;align-items:center;gap:8px;background:#1b0f2e;border:3px solid #fff;border-radius:999px;padding:5px 6px 5px 14px;color:#fff;font-weight:700;text-shadow:0 2px 0 #000}
+#packOpen .poCount small{display:block;font-size:10px;opacity:.8;line-height:1}
+#packOpen .poCount button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:#3b2a5c;color:#fff;font:700 20px/1 inherit;cursor:pointer}
+#packOpen .poGo{font:inherit;font-weight:700;font-size:22px;color:#fff;background:linear-gradient(#8bf06d,#2fb52f);border:4px solid #fff;outline:3px solid var(--nv);border-radius:999px;padding:10px 28px;box-shadow:0 6px 0 var(--nv);cursor:pointer;text-shadow:var(--ol);display:flex;align-items:center;gap:10px}
+#packOpen .poGo .pr{font-size:17px;background:#0f3d17;border-radius:999px;padding:3px 12px;text-shadow:none}
+#packOpen .poGo:disabled{filter:grayscale(.7) brightness(.8);cursor:not-allowed}
+#packOpen .poOdds{font:inherit;font-weight:700;color:#fff;background:#3b2a5c;border:3px solid #fff;border-radius:12px;padding:8px 12px;cursor:pointer}
+#packOpen .oddsList{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 14px;max-width:min(92vw,620px);background:rgba(10,4,25,.85);border:3px solid #fff;border-radius:12px;padding:10px 14px;color:#fff;font-size:13px}
+#packOpen .oddsList span{display:flex;justify-content:space-between;gap:8px}
+#packOpen .oddsList b{color:var(--rc)}
+#packOpen .results{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:min(94vw,820px);max-height:52vh;overflow:auto;padding:6px}
+.resCard{--rc:#999;width:128px;background:#fff;border:4px solid var(--rc);border-radius:14px;padding:10px 6px 8px;text-align:center;box-shadow:0 0 22px var(--rc),0 5px 0 var(--nv);opacity:0;animation:flipIn .55s cubic-bezier(.2,1.4,.4,1) forwards;position:relative}
+.resCard .ce{font-size:44px}
+.resCard .cn{font-weight:700;color:var(--nv);font-size:14px;line-height:1.15}
+.resCard .cr{font-weight:700;font-size:12px;color:var(--rc)}
+.resCard .cv{font-size:11px;color:#444;margin-top:2px}
+.resCard .bd{position:absolute;top:-11px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;white-space:nowrap;background:#ffd60a;color:var(--nv);border:2px solid var(--nv);border-radius:6px;padding:0 6px}
+.resCard.r-secret{background:linear-gradient(135deg,#ffe3f6,#e3ecff,#e3fff1);animation:flipIn .55s cubic-bezier(.2,1.4,.4,1) forwards,rainbow 1.6s linear infinite}
+@keyframes rainbow{0%{border-color:#ff5cc8;box-shadow:0 0 26px #ff5cc8,0 5px 0 var(--nv)}33%{border-color:#4cc9ff;box-shadow:0 0 26px #4cc9ff,0 5px 0 var(--nv)}66%{border-color:#ffd60a;box-shadow:0 0 26px #ffd60a,0 5px 0 var(--nv)}100%{border-color:#ff5cc8;box-shadow:0 0 26px #ff5cc8,0 5px 0 var(--nv)}}
+@keyframes flipIn{from{opacity:0;transform:rotateY(90deg) scale(.6)}to{opacity:1;transform:none}}
+@media(max-width:520px){.resCard{width:100px;padding:8px 4px 6px}.resCard .ce{font-size:32px}.resCard .cn{font-size:12px}#packOpen .poGo{font-size:18px;padding:8px 18px}}
+/* ===== Tutorial ===== */
+#tut{position:fixed;inset:0;z-index:1000;pointer-events:none}
+#tut.hidden{display:none}
+#tutDim{position:fixed;inset:0;background:rgba(10,12,30,.74)}
+#tutHole{position:fixed;display:none;border-radius:14px;box-shadow:0 0 0 200vmax rgba(10,12,30,.74),0 0 0 4px #ffd60a,0 0 26px 8px rgba(255,214,10,.75);transition:left .2s,top .2s,width .2s,height .2s;animation:tutPulse 1.2s ease-in-out infinite}
+@keyframes tutPulse{50%{box-shadow:0 0 0 200vmax rgba(10,12,30,.74),0 0 0 6px #ffd60a,0 0 38px 14px rgba(255,214,10,.9)}}
+#tutArrow{position:fixed;width:56px;height:56px;display:none;transition:left .2s,top .2s;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
+#tutArrow.up{transform:rotate(180deg)}
+#tutArrow svg{width:100%;height:100%;animation:tutBounce .75s ease-in-out infinite}
+@keyframes tutBounce{50%{transform:translateY(12px)}}
+#tutBubble{position:fixed;pointer-events:auto;width:min(92vw,370px);background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:0 7px 0 var(--ink);padding:12px 14px 10px;transition:left .2s,top .2s;font-size:15px;line-height:1.45;color:var(--ink)}
+#tutBubble .tutHead{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#7b5cff}
+#tutBubble .tutHead .av{font-size:30px;line-height:1}
+#tutText{margin:6px 0 10px}
+#tutBubble .tutBtns{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#tutSkip{background:none;border:none;color:#9095ad;font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;padding:0}
+#tutStep{font-size:12px;color:#9095ad;margin-left:auto}
+#tutNext{padding:7px 16px;font-size:15px}
+/* kompaktere Kopfleiste */
+.top h1{font-size:25px}
+.top .daypill{padding:5px 10px}
+.top>.btn,.top .music .btn{padding:8px 11px}
+/* ===== Nacht & Mond ===== */
+body.night::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;animation:nightIn 1.5s ease;
+ background:radial-gradient(circle,#fff 0 1px,transparent 1.6px) 0 0/97px 89px,radial-gradient(circle,rgba(255,255,255,.75) 0 1px,transparent 1.6px) 41px 27px/131px 113px,radial-gradient(circle,rgba(190,210,255,.6) 0 1.2px,transparent 1.8px) 70px 60px/173px 151px,linear-gradient(180deg,rgba(6,8,38,.9),rgba(30,18,74,.84))}
+@keyframes nightIn{from{opacity:0}}
+#moon{position:fixed;z-index:-1;top:46px;right:calc((100vw - 1140px)/2 - 150px);width:110px;height:110px;pointer-events:none;border-radius:50%;flex:none;animation:nightIn 1.5s ease,moonFloat 4s ease-in-out infinite}
+@media(max-width:1460px){#moon{display:none!important}}
+.miniMoon{display:inline-block;width:17px;height:17px;border-radius:50%;vertical-align:-3px;position:relative}
+.miniMoon.crescent{box-shadow:inset -5px 1px 0 0 #f6f1c7}
+.miniMoon.full{background:radial-gradient(circle at 35% 35%,#fffdf0,#f8efb4 60%,#e0cf70);box-shadow:0 0 6px 2px rgba(255,214,10,.8)}
+#moon.crescent{box-shadow:inset -32px 6px 0 0 #f6f1c7;filter:drop-shadow(0 0 10px rgba(246,241,199,.6))}
+#moon.full{background:radial-gradient(circle at 35% 35%,#fffdf0,#f8efb4 60%,#e8d985);box-shadow:0 0 40px 12px rgba(255,236,150,.6),0 0 110px 40px rgba(255,214,10,.3)}
+#moon.full::before{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 62%,rgba(196,180,105,.55) 0 10%,transparent 11%),radial-gradient(circle at 63% 34%,rgba(196,180,105,.5) 0 8%,transparent 9%),radial-gradient(circle at 62% 72%,rgba(196,180,105,.4) 0 6%,transparent 7%)}
+@keyframes moonFloat{50%{transform:translateY(-8px)}}
+.daypill.moonNight{background:#2a2f6b;color:#fff}
+.daypill.moonFull{background:linear-gradient(#fff7c2,#ffd84d);animation:moonGlow 2s ease-in-out infinite}
+@keyframes moonGlow{50%{box-shadow:0 3px 0 var(--ink),0 0 18px 5px rgba(255,214,10,.85)}}
+body.night .top h1{text-shadow:2px 2px 0 var(--ink),-2px 2px 0 var(--ink),2px -2px 0 var(--ink),-2px -2px 0 var(--ink),0 5px 0 var(--ink),0 0 22px rgba(255,240,180,.35)}
+/* ===== Blutmond ===== */
+#bloodBadge{position:fixed;top:16px;left:18px;z-index:26;display:flex;align-items:center;gap:10px;background:rgba(40,6,14,.82);color:#fff;border:3px solid #ff4d6d;border-radius:14px;padding:7px 14px 7px 10px;box-shadow:0 4px 0 #5a0b1c,0 0 18px rgba(255,40,80,.35);font-weight:700;backdrop-filter:blur(3px)}
+#bloodBadge.hidden{display:none}
+#bloodBadge b{display:block;font-size:14px;line-height:1.1}
+#bloodBadge small{display:block;font-size:12px;color:#ffd9de;font-variant-numeric:tabular-nums}
+#bloodBadge .bm{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a8a,#c1121f 60%,#6a040f);box-shadow:0 0 10px 2px rgba(255,40,60,.6)}
+#bloodBadge.active{background:linear-gradient(90deg,#7a0010,#c1121f);animation:bloodPulse 1.6s ease-in-out infinite}
+@keyframes bloodPulse{50%{box-shadow:0 4px 0 #5a0b1c,0 0 30px 8px rgba(255,40,80,.7)}}
+#titleBg .bloodSky,#titleBg .bloodMoon{display:none}
+#titleBg.blood .bloodSky{display:block;position:absolute;inset:0;background:linear-gradient(180deg,rgba(70,0,10,.82),rgba(150,10,30,.55) 60%,rgba(60,0,10,.4));animation:nightIn 2s ease}
+#titleBg.blood .bloodMoon{display:block;position:absolute;left:44%;top:7%;width:min(12vw,120px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9a8a,#d00000 55%,#6a040f);box-shadow:0 0 40px 14px rgba(255,30,50,.55),0 0 120px 50px rgba(200,0,30,.3);animation:moonFloat 5s ease-in-out infinite}
+#titleBg.blood .grass{filter:hue-rotate(-95deg) saturate(.8) brightness(.75)}
+#titleBg.blood .cloud{opacity:.35}
+body.blood::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(140,0,25,.55),rgba(90,0,20,.42))}
+body.blood .daypill.moonFull{background:linear-gradient(#ffc2c2,#ff4d6d);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+body.blood.night::before{background:radial-gradient(circle,#ffd6d6 0 1px,transparent 1.6px) 0 0/97px 89px,radial-gradient(circle,rgba(255,200,200,.7) 0 1px,transparent 1.6px) 41px 27px/131px 113px,linear-gradient(180deg,rgba(40,0,8,.93),rgba(110,8,26,.86))}
+#moon.blood.crescent{box-shadow:inset -32px 6px 0 0 #ff4d4d;filter:drop-shadow(0 0 16px rgba(255,40,40,.7))}
+#moon.blood.full{background:radial-gradient(circle at 35% 35%,#ff9a8a,#d00000 60%,#6a040f);box-shadow:0 0 40px 12px rgba(255,30,50,.6),0 0 110px 40px rgba(200,0,30,.3)}
+.miniMoon.blood.crescent{box-shadow:inset -5px 1px 0 0 #ff4d4d}
+.miniMoon.blood.full{background:radial-gradient(circle at 35% 35%,#ff9a8a,#d00000 60%,#6a040f);box-shadow:0 0 6px 2px rgba(255,40,40,.85)}
+body.blood .daypill.moonNight{background:#5a0b1c}
+.startBlood{margin:0 0 12px;background:linear-gradient(90deg,#7a0010,#c1121f);color:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px 12px;font-weight:700;box-shadow:0 4px 0 var(--ink)}
+/* ===== Design-Feinschliff ===== */
+@media(min-width:981px){.landWrap{position:sticky;top:12px}}
+.clsCard.locked .ce{filter:grayscale(1) opacity(.3)!important}
+#joinScreen .bsmall,#openRooms .bsmall{text-align:center}
+.bgCard span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+@media(max-width:520px){.tile .occ,.tile .tier{display:none}.bgCard{font-size:10px}#bloodBadge{top:10px;left:10px;padding:5px 10px 5px 8px}#bloodBadge .bm{width:20px;height:20px}}
+/* ===== Belohnungen, Quests, Gruppen ===== */
+.tsItem .tsDot{position:absolute;right:-12px;top:-6px;width:14px;height:14px;border-radius:50%;background:#ff3b5c;border:2px solid #fff;box-shadow:0 0 10px #ff3b5c;animation:dotPulse 1.2s ease-in-out infinite}
+.tsItem .tsDot.hidden{display:none}
+@keyframes dotPulse{50%{transform:scale(1.25)}}
+.dailyGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.dCard{position:relative;background:#fff;border:3px solid var(--nv);border-radius:12px;box-shadow:0 4px 0 var(--nv);padding:8px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:118px}
+.dCard.big{grid-column:span 1;background:linear-gradient(160deg,#fff7c2,#ffe066)}
+.dCard .dDay{font-weight:700;color:var(--nv);font-size:13px}
+.dCard .dIco{font-size:32px;line-height:1.1}
+.dCard .dTxt{font-size:11px;font-weight:700;color:#444;line-height:1.2}
+.dCard.done{background:#d9f2df;opacity:.75}
+.dCard .dOk{position:absolute;top:6px;right:8px;color:#1fae1f;font-size:20px;font-weight:900}
+.dCard.today{background:linear-gradient(160deg,#fff,#c9f7d2);animation:todayGlow 1.4s ease-in-out infinite}
+@keyframes todayGlow{50%{box-shadow:0 4px 0 var(--nv),0 0 18px 4px rgba(110,232,110,.9)}}
+.dCard .rbxPrice{font-size:14px;padding:4px 10px;margin-top:auto}
+.qRow{cursor:default}.qRow:hover{transform:none}
+.qIco{font-size:34px;width:46px;text-align:center;flex:none;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
+.qBar{position:relative;height:18px;background:rgba(13,27,61,.45);border:2px solid var(--nv);border-radius:999px;overflow:hidden;margin-top:6px}
+.qBar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ffe14d,#ffd60a);border-radius:999px}
+.qBar span{position:relative;display:block;text-align:center;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 0 var(--nv),1px 0 0 var(--nv),-1px 0 0 var(--nv);line-height:14px}
+.roomOpts{display:flex;gap:10px;align-items:stretch;margin:0 0 10px}
+.roomOpts.hidden{display:none}
+.lockToggle{flex:1;display:flex;align-items:center;gap:10px;font:inherit;text-align:left;background:#fff3f3;border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.lockToggle.hidden{display:none}
+.lockToggle.off{background:#eafbea}
+.lockToggle .lk{font-size:22px}
+.lockToggle b{display:block;font-size:14px}.lockToggle small{display:block;font-size:12px;color:#6b7194}
+.lockToggle .sw{margin-left:auto;width:46px;height:26px;border-radius:999px;background:#ff4d6d;border:2px solid var(--ink);position:relative;flex:none;transition:background .15s}
+.lockToggle .sw i{position:absolute;top:2px;left:22px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--ink);transition:left .15s}
+.lockToggle.off .sw{background:#1fae1f}.lockToggle.off .sw i{left:2px}
+.pCount{display:flex;align-items:center;gap:4px;font-weight:700;font-size:18px;background:#fff;border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);padding:6px 14px;white-space:nowrap}
+.pCount.full{background:#c9f7d2}
+.codebox.dim{opacity:.35;text-decoration:line-through}
+#openRooms .roomRow{display:grid;grid-template-columns:1.4fr 1fr auto auto;gap:10px;align-items:center}
+.roomRow .pc{font-weight:700;background:#eef1ff;border-radius:8px;padding:1px 8px}
+.roomRow .pc.full{background:#ffe0e5;color:#c1121f}
+.roomRow .go{font-weight:700;color:#1d6fd6}
+.roomRow.locked .go{color:#9095ad}
+.roomRow.full{opacity:.6;cursor:not-allowed}.roomRow.full .go{color:#c1121f}
+@media(max-width:520px){.dailyGrid{grid-template-columns:repeat(3,1fr)}.roomOpts{flex-direction:column}#openRooms .roomRow{grid-template-columns:1fr auto;row-gap:2px}}
+/* ===== 1 gegen 1 ===== */
+.vsTargetRow{margin:-4px auto 14px;max-width:640px;background:#fff4e0;border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);padding:8px 12px;font-weight:700}
+.vsTargetRow.hidden{display:none}
+.vsTargetRow #vsTargets{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
+.vsT{font:inherit;font-weight:700;background:#fff;border:3px solid var(--ink);border-radius:10px;padding:4px 12px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.vsT.on{background:#ff8a1c;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.vsBar{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:0 4px 0 var(--ink);padding:8px 12px;margin-bottom:12px}
+.vsBar.hidden{display:none}
+.vsSide{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-weight:700}
+.vsSide.opp{grid-template-columns:auto 1fr auto;direction:rtl}.vsSide.opp>*{direction:ltr}
+.vsTrack{height:16px;background:#eef1ff;border:2px solid var(--ink);border-radius:999px;overflow:hidden;position:relative}
+.vsTrack i{position:absolute;top:0;bottom:0;left:0;border-radius:999px;transition:width .5s}
+.vsSide.me .vsTrack i{background:linear-gradient(90deg,#22c55e,#86efac)}
+.vsSide.opp .vsTrack i{left:auto;right:0;background:linear-gradient(270deg,#ef4444,#fca5a5)}
+.vsSide b{font-variant-numeric:tabular-nums;min-width:86px}
+.vsSide.opp b{text-align:left}.vsSide.me b{text-align:right}
+.vsMid{display:flex;flex-direction:column;align-items:center;font-size:22px;line-height:1}
+.vsMid small{font-size:10px;color:#8a8fa8;margin-top:2px}.vsMid b{font-size:13px}
+.vsBar.lead{box-shadow:0 4px 0 var(--ink),0 0 14px rgba(34,197,94,.45)}
+.vsBar.behind{box-shadow:0 4px 0 var(--ink),0 0 14px rgba(239,68,68,.4)}
+#endScreen.vsWin .startbox{background:linear-gradient(180deg,#fff9d6,#fff)}
+#endScreen.vsLose .startbox{background:linear-gradient(180deg,#f1f1f6,#fff)}
+@media(max-width:640px){.vsBar{grid-template-columns:1fr;gap:6px}.vsMid{flex-direction:row;gap:6px;font-size:16px}.vsSide.opp{direction:ltr}.vsSide.opp .vsTrack i{left:0;right:auto;background:linear-gradient(90deg,#ef4444,#fca5a5)}}
+/* Spiel beenden */
+.endTable{display:grid;gap:6px;margin:10px auto;max-width:420px;text-align:left}
+.endTable div{display:flex;justify-content:space-between;gap:10px;background:#f3f5ff;border:2px solid #dfe4f7;border-radius:10px;padding:6px 10px;font-size:14px}
+.endTable div b{white-space:nowrap}
+.endTotal{font-size:44px;font-weight:700;color:#fff;text-shadow:var(--ol);margin:6px 0 10px}
+/* ===== Hauptmenü im Nacht-Look ===== */
+#titleBg{position:fixed;inset:0;z-index:19;overflow:hidden;background:linear-gradient(180deg,rgba(20,16,60,.35),rgba(20,16,60,0) 55%),linear-gradient(rgba(255,255,255,.13) 2px,transparent 2px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.13) 2px,transparent 2px) 0 0/40px 40px,var(--sky,linear-gradient(160deg,#4cc9ff 0%,#7b5cff 55%,#ff5cc8 100%))}
+#titleBg .cloud{position:absolute;width:var(--w);height:calc(var(--w)*.32);background:#fff;border-radius:999px;opacity:.85;box-shadow:0 5px 0 rgba(31,34,64,.18);animation:drift var(--t) linear infinite}
+#titleBg .cloud::before,#titleBg .cloud::after{content:'';position:absolute;background:#fff;border-radius:50%}
+#titleBg .cloud::before{width:45%;height:150%;left:15%;bottom:20%}
+#titleBg .cloud::after{width:35%;height:120%;left:48%;bottom:25%}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+#titleBg .skyline{position:absolute;left:0;right:0;bottom:calc(22% + 38px);height:34%;opacity:.9}
+#titleBg .skyline svg{width:100%;height:100%;display:block}
+#titleBg .board{position:absolute;right:5%;top:11%;width:min(40vw,470px);background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:0 7px 0 var(--ink);padding:10px 12px 8px;transform:rotate(1.5deg);animation:boardBob 3.2s ease-in-out infinite}
+@keyframes boardBob{50%{transform:rotate(1.5deg) translateY(-5px)}}
+#titleBg .board h3{margin:0 0 6px;font-size:clamp(13px,1.5vw,18px);display:flex;justify-content:space-between;align-items:center;color:var(--ink)}
+#titleBg .board h3 b{color:#16a34a}
+#titleBg .board h3 b.dn{color:#e11d48}
+#titleBg .board svg{width:100%;height:auto;display:block;border-radius:10px;background:#f6f7ff}
+#titleBg .grass{position:absolute;left:0;right:0;bottom:38px;height:22%;background:repeating-conic-gradient(#6bd66f 0 25%,#62cc66 0 50%) 0 0/46px 46px;border-top:4px solid var(--ink);box-shadow:inset 0 6px 0 #7be585}
+#titleBg .bld{position:absolute;bottom:var(--b);left:var(--l);width:var(--s);aspect-ratio:1;display:grid;place-items:center;font-size:calc(var(--s)*.62);background:var(--bg);border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);animation:bob 3.2s ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes bob{50%{transform:translateY(-5px)}}
+#titleBg .fx{position:absolute;bottom:calc(22% + 38px);left:var(--l);font-size:var(--fs);animation:rise var(--t) ease-in infinite;animation-delay:var(--dl);opacity:0;filter:drop-shadow(0 3px 0 rgba(31,34,64,.35))}
+@keyframes rise{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translateY(-38vh) scale(1.1) rotate(25deg)}}
+#titleBg .ticker{position:absolute;left:0;right:0;bottom:0;height:38px;background:var(--ink);overflow:hidden;display:flex;align-items:center;border-top:3px solid #fff}
+#titleBg .ticker div{display:flex;gap:34px;white-space:nowrap;padding-left:34px;animation:tick 40s linear infinite;color:#fff;font-weight:700;font-size:15px}
+#titleBg .ticker .up{color:#4ade80}#titleBg .ticker .dn{color:#fb7185}
+@keyframes tick{to{transform:translateX(-50%)}}
+#lobbyScreen{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:center;padding:4vh 6vw;pointer-events:none}
+#lobbyScreen.hidden{display:none}
+#lobbyScreen>*{pointer-events:auto}
+.tsTitle{font-family:'Orbitron',sans-serif;font-weight:900;color:#fff;font-size:clamp(34px,6.2vw,76px);line-height:1.08;letter-spacing:.06em;margin:0 0 4vh 1vw;text-shadow:3px 3px 0 var(--ink),-3px 3px 0 var(--ink),3px -3px 0 var(--ink),-3px -3px 0 var(--ink),0 7px 0 var(--ink);transform:rotate(-2deg);transform-origin:left}
+.tsMenu{filter:drop-shadow(0 2px 0 var(--ink)) drop-shadow(0 0 1px var(--ink));display:flex;flex-direction:column;gap:14px;align-items:flex-start;width:max-content}
+.tsItem{position:relative;font-family:'Orbitron',sans-serif;font-weight:500;font-size:clamp(17px,2.1vw,26px);color:#fff;background:transparent;border:none;border-bottom:3px solid #fff;padding:5px 12px 3px 8px;width:clamp(230px,25vw,330px);text-align:left;cursor:pointer;letter-spacing:.03em;text-shadow:2px 2px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink);transition:background .12s,transform .12s}
+.tsItem::after{content:'';position:absolute;right:-3px;bottom:-3px;width:3px;height:12px;background:#fff}
+.tsItem::before{content:'';position:absolute;left:4px;right:-9px;bottom:-9px;height:2px;background:rgba(255,255,255,0);transition:background .12s}
+.tsItem:hover,.tsItem:focus-visible{outline:none;border:3px solid #fff;padding:2px 9px 0 5px;background:rgba(31,34,64,.45);box-shadow:0 0 18px rgba(160,200,255,.35)}
+.tsItem:hover::before,.tsItem:focus-visible::before{background:rgba(255,255,255,.75)}
+.tsItem:active{transform:translateY(2px)}
+.tsDia{position:fixed;top:18px;right:20px;z-index:21;font-family:'Orbitron',sans-serif;font-weight:700;color:var(--ink);background:#fff;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);border-radius:12px;padding:6px 14px;backdrop-filter:blur(4px);pointer-events:auto}
+.tsPanel{position:fixed;inset:0;z-index:22;display:grid;place-items:center;background:rgba(3,6,20,.55);backdrop-filter:blur(3px);pointer-events:auto}
+.tsPanel.hidden{display:none}
+.tsBox{width:min(92vw,420px);color:#fff;background:rgba(12,18,56,.88);border:3px solid #fff;border-radius:6px;padding:20px 22px;box-shadow:0 0 30px rgba(80,160,255,.35);font-family:'Orbitron',sans-serif}
+.tsBox h2{margin:0 0 14px;font-size:22px;letter-spacing:.05em}
+.tsBox p{font-family:'Fredoka',sans-serif;font-size:15px;line-height:1.5;margin:6px 0;color:#dfe5ff}
+.tsBox .tsRow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;font-size:14px}
+.tsBox input[type=range]{flex:1;accent-color:#5be0ff}
+.tsSmall{font-family:'Orbitron',sans-serif;font-size:14px;color:#fff;background:transparent;border:2px solid #fff;border-radius:4px;padding:6px 14px;cursor:pointer}
+.tsSmall:hover{background:rgba(255,255,255,.15)}
+.tsSmall.on{background:#5be0ff;color:#071040}
+@media(max-width:760px){#titleBg .board{width:62vw;right:3%;top:8%}#titleBg .bld:nth-child(odd of .bld){display:none}#titleBg .bld{width:calc(var(--s)*.72);font-size:calc(var(--s)*.45);margin-left:-16vw}#titleBg .skyline{height:24%}.tsTitle{margin-top:18vh}}
 .overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(31,34,64,.55);backdrop-filter:blur(4px)}
 .startbox{background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:0 7px 0 var(--ink);padding:22px;max-width:900px;width:100%;text-align:center}
 .startbox h1{font-size:40px;margin:6px 0 0}
@@ -99,7 +368,7 @@ h1{margin:0;font-size:28px;font-weight:700;color:#fff;letter-spacing:.5px;text-s
 .s-inc{background:var(--green)}.s-dep{background:var(--blue)}.s-tot{background:var(--purple)}
 .s-pro{background:#fff;color:var(--ink);text-shadow:none}
 .s-dia{background:linear-gradient(135deg,#22d3ee,#6366f1)}
-.float{position:absolute;right:10px;top:4px;font-weight:700;color:var(--green);text-shadow:0 2px 0 #fff;pointer-events:none;animation:up .9s ease-out forwards}
+.float{position:absolute;right:12px;bottom:8px;font-size:15px;font-weight:700;color:var(--green);text-shadow:0 2px 0 #fff;pointer-events:none;animation:up .9s ease-out forwards}
 @keyframes up{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-26px)}}
 .bump{animation:bump .25s}
 @keyframes bump{50%{transform:scale(1.08)}}
@@ -254,20 +523,28 @@ details ul{margin:8px 0 0;padding-left:18px;font-size:12px;color:var(--muted)}de
 </style>
 </head>
 <body>
+<div id="moon" class="hidden"></div>
 <div class="wrap">
  <header class="top">
   <div class="logo">💰</div>
   <h1>BörsenBoss</h1>
-  <span class="daypill">📅 <span id="day">Tag 1</span></span>
+  <span class="daypill" id="dayPill"><span id="dayIcon">📅</span> <span id="day">Tag 1</span></span>
   <span class="daypill" id="diffPill" style="color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)">⚖️ Mittel</span>
   <span class="daypill loanpill hidden" id="loanPill" title="Zeit bis die Bank ihr Geld zurückholt">🏦 <span id="loanPillTxt">1:30</span></span>
   <div class="tabs"><button class="tab active" id="tabMarket">📈 Börse</button><button class="tab land" id="tabLand">🌳 Grundstück</button></div>
   <span class="spacer"></span>
   <div class="music"><button class="btn white" id="musicBtn" title="Entspannte Hintergrundmusik">🎵 Aus</button><input type="range" id="musicVol" min="0" max="1" step="0.05" value="0.5" title="Lautstärke"></div>
-  <button class="btn white" id="reset" title="Spiel zurücksetzen – neu starten">↺</button>
-  <button class="btn purple" id="next">☀️ Nächster Tag</button>
+  <button class="btn white" id="sfxBtn" title="Soundeffekte an/aus" style="padding:8px 11px">🔊</button>
+  <button class="btn green" id="endGameBtn" title="Spiel beenden und Diamanten kassieren">🏁 Beenden</button>
+  <button class="btn white" id="reset" title="Abbrechen – zurück zur Lobby (ohne Belohnung)">↺</button>
+  <button class="btn purple" id="next">🌙 Nacht</button>
  </header>
 
+ <div class="vsBar hidden" id="vsBar">
+  <div class="vsSide me"><span class="who">🧑 Du</span><div class="vsTrack"><i id="vsMeFill"></i></div><b id="vsMeVal">0 €</b></div>
+  <div class="vsMid">⚔️<small>Ziel</small><b id="vsTarget">1.000 €</b></div>
+  <div class="vsSide opp"><span class="who">Gegner 🤺</span><div class="vsTrack"><i id="vsOppFill"></i></div><b id="vsOppVal">0 €</b></div>
+ </div>
  <section class="stats">
   <div class="stat s-cash" id="cashBox"><label>💰 Kontostand</label><strong id="cash">100,00 €</strong></div>
   <div class="stat s-inc" id="incBox" title="Alle 2,5 Sekunden ist Zahltag: Aktien + Team minus Gehälter"><label>⚡ Pro Zahltag (2,5 s)</label><strong id="income">+0,00 €</strong></div>
@@ -279,7 +556,7 @@ details ul{margin:8px 0 0;padding-left:18px;font-size:12px;color:var(--muted)}de
 
  <main class="layout" id="viewMarket">
   <div class="col">
-   <section class="card"><h2>🏪 Aktienmarkt <span class="slots" id="slots" title="So viele Aktien kannst du besitzen: 1 pro Büro mit Mitarbeiter">📦 0 / 0</span></h2><div id="market"></div></section>
+   <section class="card"><h2>🏪 Aktienmarkt <span class="slots" id="slots" title="So viele Aktien kannst du besitzen: je Büro mit Mitarbeiter 1–2 ★ = 1, 3–4 ★ = 2, 5–6 ★ = 3, 7–8 ★ = 4">📦 0 / 0</span></h2><div id="market"></div></section>
    <section class="card"><h2>📰 News</h2><div class="feed" id="feed"></div></section>
    <details class="card"><summary>❓ So funktioniert's</summary><ul>
     <li><b>Börsentag:</b> Nur auf 🌱 Einfach kannst du den Tag selbst weiterschalten. Sonst läuft er alle <b>5 Minuten</b> automatisch weiter – und dabei wird der Shop aufgefüllt, es meldet sich also garantiert ein neuer Bewerber.</li>
@@ -288,7 +565,7 @@ details ul{margin:8px 0 0;padding-left:18px;font-size:12px;color:var(--muted)}de
     <li><b>Interesse</b> schwankt schnell und bewegt den Kurs.</li>
     <li><b>Potenzial</b> ist die Qualität der Firma.</li>
     <li><b>Werbung</b> (Flyer bis TV-Spot) erhöht das Interesse – der Kurs steigt sofort ein bisschen und am nächsten Tag stärker. Plakat & TV erhöhen auch das Potenzial.</li>
-    <li><b>Aktien-Plätze:</b> Du kannst nur so viele Aktien besitzen, wie du Büros mit mindestens einem Mitarbeiter hast.</li>
+    <li><b>Aktien-Plätze:</b> Jedes Büro mit mindestens einem Mitarbeiter gibt Aktien-Plätze – je mehr Sterne, desto mehr: 1–2 ★ = 1 Aktie, 3–4 ★ = 2, 5–6 ★ = 3, 7–8 ★ = 4.</li>
     <li><b>Schwierigkeit:</b> Bei ↺ kannst du neu starten und eine andere Stufe wählen. Ab Mittel gibt es Krisen, in denen eine Aktie dich kurz Geld kostet.</li>
     <li><b>Bank:</b> Öffnet nach 2 Min. Erst gibt's nur den Kleinkredit – zahlst du pünktlich zurück, vertraut sie dir mehr (bis 150 % deines Vermögens). Nach 1:30 Min. holt die Bank Kredit + Zinsen zurück – reicht dein Geld nicht, verkauft sie deine Aktien!</li>
     <li><b>Grundstück:</b> Büros geben Arbeitsplätze, Häuser geben Betten. Jeder Mitarbeiter kann in jedem Haus wohnen – bessere Häuser haben mehr Betten.</li>
@@ -387,41 +664,91 @@ details ul{margin:8px 0 0;padding-left:18px;font-size:12px;color:var(--muted)}de
  </section>
 </div>
 <div class="toast" id="toast"></div>
-<div class="overlay hidden" id="lobbyScreen"><div class="startbox">
- <div class="logo big">💰</div><h1>BörsenBoss</h1>
- <p class="sub">💎 <b id="lobbyDia">0</b> Diamanten</p>
- <button class="btn purple" id="lobbyShopBtn" style="width:100%;margin-top:12px;padding:11px;font-size:16px">🛍️ Shop</button>
- <button class="btn green" id="lobbyPlayBtn" style="width:100%;margin-top:8px;padding:11px;font-size:16px">▶️ Spielen</button>
+<div id="tut" class="hidden">
+ <div id="tutDim"></div><div id="tutHole"></div>
+ <div id="tutArrow"><svg viewBox="0 0 60 60"><path d="M22 4h16v26h13L30 56 9 30h13z" fill="#ffd60a" stroke="#1f2240" stroke-width="4" stroke-linejoin="round"/></svg></div>
+ <div id="tutBubble"><div class="tutHead"><span class="av">🧑‍💼</span>Börsen-Bert</div><div id="tutText"></div>
+  <div class="tutBtns"><button id="tutSkip">Tutorial überspringen</button><span id="tutStep"></span><button class="btn green" id="tutNext">Weiter</button></div></div>
+</div>
+<div id="bloodBadge" class="hidden"><span class="bm"></span><span><b id="bloodTitle">Blutmond</b><small id="bloodTime">in 0:00</small></span></div>
+<div id="titleBg" class="hidden" aria-hidden="true">
+ <div class="bloodSky"></div><div class="bloodMoon"></div>
+ <div class="cloud" style="--w:150px;--t:70s;top:9%;animation-delay:-20s"></div>
+ <div class="cloud" style="--w:100px;--t:55s;top:24%;animation-delay:-42s"></div>
+ <div class="cloud" style="--w:190px;--t:90s;top:4%;animation-delay:-70s"></div>
+ <div class="skyline" id="tsSkyline"></div>
+ <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(31,34,64,.42) 0%,rgba(31,34,64,.18) 30%,transparent 45%)"></div>
+ <div class="board"><h3><span>📈 Börse live</span><b id="tsBoardPct">+0,0 %</b></h3><div id="tsChart"></div></div>
+ <div class="grass"></div>
+ <div id="tsBuildings"></div>
+ <div class="ticker"><div id="tsTicker"></div></div>
+</div>
+<div class="hidden" id="lobbyScreen">
+ <h1 class="tsTitle">BÖRSEN<br>BOSS</h1>
+ <nav class="tsMenu">
+  <button class="tsItem" id="lobbyPlayBtn">Einzelspieler</button>
+  <button class="tsItem" id="lobbyMultiBtn">Mehrspieler</button>
+  <button class="tsItem" id="lobbyShopBtn">Shop</button>
+  <button class="tsItem" id="lobbyRewardsBtn">Belohnungen<span class="tsDot hidden" id="rewDot"></span></button>
+  <button class="tsItem" id="lobbySettingsBtn">Einstellungen</button>
+  <button class="tsItem" id="lobbyCreditsBtn">Credits</button>
+ </nav>
+ <div class="tsDia">💎 <b id="lobbyDia">0</b></div>
+ <div class="tsPanel hidden" id="tsSettings"><div class="tsBox">
+  <h2>EINSTELLUNGEN</h2>
+  <div class="tsRow"><span>Musik</span><button class="tsSmall" id="setMusic">Aus</button></div>
+  <div class="tsRow"><span>Lautstärke</span><input type="range" id="setVol" min="0" max="1" step="0.05"></div>
+  <div class="tsRow"><span>Soundeffekte</span><button class="tsSmall" id="setSfx">An</button></div>
+  <div class="tsRow"><span>Effekt-Lautstärke</span><input type="range" id="setSfxVol" min="0" max="1" step="0.05"></div>
+  <div style="text-align:right;margin-top:16px"><button class="tsSmall" data-close>Schließen</button></div>
+ </div></div>
+ <div class="tsPanel hidden" id="tsCredits"><div class="tsBox">
+  <h2>CREDITS</h2>
+  <p><b>BörsenBoss</b> – ein Börsen- &amp; Aufbauspiel</p>
+  <p>💡 Spielidee &amp; Design: das BörsenBoss-Team</p>
+  <p>💻 Programmiert mit Claude</p>
+  <p>🎵 Musik: live im Browser erzeugt</p>
+  <p>🔤 Schriften: Fredoka &amp; Orbitron (Google Fonts)</p>
+  <div style="text-align:right;margin-top:16px"><button class="tsSmall" data-close>Schließen</button></div>
+ </div></div>
+</div>
+<div class="overlay hidden" id="shopScreen"><div class="rbxShop">
+ <div class="rbxHead"><span class="t">🛒 Shop</span><span class="rbxDia">💎 <b id="shopDia">0</b></span><button class="rbxX" id="shopBack" title="Schließen">✕</button></div>
+ <div class="rbxTabs" id="shopTabs">
+  <button data-tab="packs" class="on">🎁 Packs</button><button data-tab="classes">📚 Sammlung</button><button data-tab="designs">🎨 Designs</button><button data-tab="upgrades">⬆️ Upgrades</button>
+ </div>
+ <div class="rbxBody" id="shopBody"></div>
 </div></div>
-<div class="overlay hidden" id="shopScreen"><div class="startbox" style="max-width:520px">
- <button class="btn" id="shopBack" style="float:left;padding:6px 10px">← Zurück</button>
- <div class="logo big">🛍️</div><h1>Shop</h1>
- <p class="sub">💎 <b id="shopDia">0</b> Diamanten</p>
- <div class="shopSection">
-  <h3>🏕️ Starter-Upgrade</h3>
-  <div class="shopItem"><span>⛺ Gratis-Zelt direkt beim Spielstart</span><button class="btn green" id="buyFreeTent" style="padding:7px 12px">50 💎</button></div>
- </div>
- <div class="shopSection">
-  <h3>🎨 Design-Packs</h3>
-  <p class="bsmall" style="margin:2px 0 8px">Ein zufälliges Hintergrund-Design in 4 Seltenheiten (häufig → legendär). Du weißt vorher nicht, was drin ist!</p>
-  <button class="btn purple" id="buyPack" style="width:100%;padding:9px">🎁 Pack öffnen · 30 💎</button>
-  <div id="packReveal"></div>
- </div>
- <div class="shopSection">
-  <h3>🖼️ Meine Designs</h3>
-  <div class="bgGrid" id="bgGrid"></div>
- </div>
+<div class="overlay hidden" id="rewardScreen"><div class="rbxShop">
+ <div class="rbxHead"><span class="t">🎁 Belohnungen</span><span class="rbxDia">💎 <b id="rewDia">0</b></span><button class="rbxX" id="rewBack" title="Schließen">✕</button></div>
+ <div class="rbxTabs" id="rewTabs"><button data-tab="daily" class="on">📅 Täglich</button><button data-tab="quests">📜 Quests</button></div>
+ <div class="rbxBody" id="rewBody"></div>
 </div></div>
+<div id="packOpen" class="hidden">
+ <div class="rays"></div>
+ <span class="rbxDia poDia">💎 <b id="poDia">0</b></span>
+ <button class="rbxX poX" id="poClose" title="Zurück zum Shop">✕</button>
+ <h2 class="poTitle" id="poTitle">Pack öffnen!</h2>
+ <div class="stage" id="poStage"><div id="poArt"></div><div class="pedestal"></div><div class="pedestal"></div></div>
+ <div class="results hidden" id="poResults"></div>
+ <div class="oddsList hidden" id="poOddsList"></div>
+ <div class="poBar">
+  <div class="poCount" id="poCountBox"><span><b id="poN">1x</b><small>PRO ÖFFNEN</small></span><button id="poMinus">−</button><button id="poPlus">+</button></div>
+  <button class="poGo" id="poGo">ÖFFNEN <span class="pr">💎 <span id="poPrice">0</span></span></button>
+  <button class="poOdds" id="poOddsBtn">📊 Chancen</button>
+ </div>
+ <div class="flash" id="poFlash"></div>
+</div>
 <div class="overlay hidden" id="modeScreen"><div class="startbox">
- <button class="btn" id="modeBack" style="float:left;padding:6px 10px">← Zurück</button>
+ <button class="btn white" id="modeBack" style="float:left;padding:6px 10px">← Zurück</button>
  <div class="logo big">🎮</div><h1>Spielen</h1>
  <button class="btn green" id="modeCreate" style="width:100%;margin-top:16px;padding:11px;font-size:16px">➕ Gruppe erstellen</button>
  <button class="btn blue" id="modeJoin" style="width:100%;margin-top:8px;padding:11px;font-size:16px">🔑 Gruppe beitreten</button>
 </div></div>
 <div class="overlay hidden" id="joinScreen"><div class="startbox">
- <button class="btn" id="joinBack" style="float:left;padding:6px 10px">← Zurück</button>
+ <button class="btn white" id="joinBack" style="float:left;padding:6px 10px">← Zurück</button>
  <div class="logo big">🔑</div><h1>Gruppe beitreten</h1>
- <p class="bsmall">Offene Gruppen in diesem Browser:</p>
+ <p class="bsmall">Gruppen in diesem Browser:</p>
  <div id="openRooms" class="roomList"></div>
  <div style="display:flex;gap:6px;margin-top:6px">
   <input id="joinCode" maxlength="4" placeholder="CODE" style="flex:1;text-transform:uppercase;text-align:center;font-size:18px;letter-spacing:3px;border-radius:8px;border:2px solid #ddd;padding:8px;font-family:inherit">
@@ -429,22 +756,36 @@ details ul{margin:8px 0 0;padding-left:18px;font-size:12px;color:var(--muted)}de
  </div>
 </div></div>
 <div class="overlay hidden" id="duoWaitScreen"><div class="startbox">
- <div class="logo big">👥</div><h1 id="duoWaitTitle">Warte…</h1>
+ <div class="logo big" id="duoLogo">👥</div><h1 id="duoWaitTitle">Warte…</h1>
  <p class="sub" id="duoWaitText"></p>
  <div class="codebox" id="duoCodeBox"></div>
- <p><span class="duoDot" id="duoDotHost"></span>Host <span style="margin-left:14px"><span class="duoDot" id="duoDotGuest"></span>Mitspieler</span></p>
+ <div class="roomOpts hidden" id="roomOpts">
+  <button class="lockToggle" id="lockToggle" type="button"><span class="lk" id="lockIcon">🔒</span><span><b id="lockTitle">Code nötig: An</b><small id="lockSub">Nur mit Code beitreten</small></span><span class="sw" id="lockSw"><i></i></span></button>
+  <div class="pCount" id="duoCount" title="Spieler in der Gruppe / maximale Gruppenmitglieder">👥 <b>1</b>/2</div>
+ </div>
+ <p><span class="duoDot" id="duoDotHost"></span>Host <span style="margin-left:14px"><span class="duoDot" id="duoDotGuest"></span><span id="duoGuestLbl">Mitspieler</span></span></p>
  <button class="btn green hidden" id="duoStartBtn" style="width:100%;margin-top:8px;padding:10px">🚀 Beide starten</button>
  <button class="btn red" id="duoCancel" style="width:100%;margin-top:8px;padding:8px">Abbrechen</button>
 </div></div>
 <div class="overlay hidden" id="startScreen"><div class="startbox">
- <button class="btn" id="startBack" style="float:left;padding:6px 10px">← Zurück</button>
+ <button class="btn white" id="startBack" style="float:left;padding:6px 10px">← Zurück</button>
  <div class="logo big">💰</div><h1>BörsenBoss</h1>
  <div class="modeToggle" id="soloDuoToggle">
   <button class="active" data-m="solo" type="button">🧍 Solo</button>
   <button data-m="duo" type="button">👥 Duo</button>
+  <button data-m="versus" type="button">⚔️ 1 gegen 1</button>
  </div>
+ <div class="vsTargetRow hidden" id="vsTargetRow"><span>🏁 Wer zuerst so viel Vermögen hat, gewinnt:</span><div id="vsTargets"></div></div>
  <p class="sub">Wähle deine Schwierigkeit</p>
+ <div class="startBlood hidden" id="startBlood">🩸 Blutmond! Dieses Spiel wird ein Blutmond-Spiel mit blutroten Nächten.</div>
  <div class="diffs" id="diffs"></div>
+</div></div>
+<div class="overlay hidden" id="endScreen"><div class="startbox" style="max-width:520px">
+ <div class="logo big" id="endLogo">🏁</div><h1 id="endTitle">Spiel beendet!</h1>
+ <p class="sub" id="endSub"></p>
+ <div class="endTable" id="endTable"></div>
+ <div class="endTotal">+<span id="endTotal">0</span> 💎</div>
+ <button class="btn green" id="endBack" style="padding:10px 22px;font-size:16px">🏠 Zur Lobby</button>
 </div></div>
 <div class="overlay hidden" id="gameOverScreen"><div class="startbox">
  <div class="logo big">💸</div><h1>Pleite!</h1>
@@ -465,6 +806,15 @@ const DIFF={
  hardcore:{name:'Hardcore',e:'💀',color:'#ff4d6d',down:2,  up:1,  drift:-.5, vol:2.1,swing:.28,crisis:10/80, loans:false,ads:false,manualDay:false,cost:1.35,inc:.65, luck:.9,loseAt:5, desc:'Wilde Ausschläge, extrem häufige Krisen, keine Kredite, keine Werbung. Preise +35 %, Aktien bringen 35 % weniger, 10 % mehr Pech. Unter 5 € bist du pleite!'}
 };
 const DAY_TIME=300; // Sekunden pro Börsentag, wenn er automatisch weiterläuft (alle außer Einfach)
+const NIGHT_TIME=60; // Nach jedem Tag kommt eine Nacht – erst danach beginnt der neue Börsentag
+// Vollmond: Chance pro Nacht und Glücks-Faktor (Aktien fallen um diesen Faktor weniger, Krisen seltener)
+const FULLMOON={easy:{p:.30,l:2},normal:{p:.20,l:1.5},hard:{p:.10,l:1.25},hardcore:{p:.05,l:1.15}};
+let night=false,fullMoon=false,nightTimer=0,moonPhase='🌙';
+// Blutmond: zu jeder vollen Stunde (echte Uhrzeit) für 10 Minuten. Jedes Spiel, das in dieser Zeit startet, ist ein Blutmond-Spiel.
+const BLOOD_LEN=600;
+function bloodInfo(){let n=new Date(),sec=n.getMinutes()*60+n.getSeconds(),active=sec<BLOOD_LEN;return {active,left:active?BLOOD_LEN-sec:3600-sec}}
+let bloodGame=false;
+const moonLuck=()=>night&&fullMoon?FULLMOON[diffKey].l:1;
 let diffKey='normal',D=DIFF.normal,started=false;
 
 // ===== Konto-weite Meta-Daten (überleben "Neues Spiel", Reset und Browser-Neustart) =====
@@ -476,24 +826,125 @@ const BG_DESIGNS={
  forest: {name:'Wald',e:'🌲',rarity:'rare',    grad:'linear-gradient(160deg,#00c853 0%,#1f8a4c 55%,#1f2240 100%)'},
  lava:   {name:'Lava',e:'🌋',rarity:'epic',    grad:'linear-gradient(160deg,#ff4d6d 0%,#ff8a1c 55%,#2b0a0a 100%)'},
  galaxy: {name:'Galaxie',e:'🌌',rarity:'epic',    grad:'linear-gradient(160deg,#3a0ca3 0%,#7209b7 55%,#f72585 100%)'},
- gold:   {name:'Gold-Rausch',e:'👑',rarity:'legendary',grad:'linear-gradient(160deg,#ffd60a 0%,#ffbe0b 45%,#ff8a1c 100%)'}
+ gold:   {name:'Gold-Rausch',e:'👑',rarity:'legendary',grad:'linear-gradient(160deg,#ffd60a 0%,#ffbe0b 45%,#ff8a1c 100%)'},
+ ozean:  {name:'Ozean',e:'🌊',rarity:'common',  grad:'linear-gradient(160deg,#48cae4 0%,#0096c7 55%,#023e8a 100%)'},
+ pfirsich:{name:'Pfirsich',e:'🍑',rarity:'common',grad:'linear-gradient(160deg,#ffd6a5 0%,#ffadad 55%,#ff8fab 100%)'},
+ eis:    {name:'Gletscher',e:'🧊',rarity:'rare',  grad:'linear-gradient(160deg,#e0fbfc 0%,#98f5e1 45%,#4cc9ff 100%)'},
+ kirsch: {name:'Kirschblüte',e:'🌸',rarity:'rare',grad:'linear-gradient(160deg,#ffe5ec 0%,#ffb3c6 50%,#fb6f92 100%)'},
+ nacht:  {name:'Mitternacht',e:'🌙',rarity:'rare',grad:'linear-gradient(160deg,#283c86 0%,#1f2a5a 55%,#0b1026 100%)'},
+ neon:   {name:'Neon-City',e:'⚡',rarity:'epic',  grad:'linear-gradient(160deg,#00f5d4 0%,#9b5de5 50%,#f15bb5 100%)'},
+ aurora: {name:'Polarlicht',e:'🌠',rarity:'epic', grad:'linear-gradient(160deg,#0b3d2e 0%,#00c896 40%,#7b5cff 75%,#1a1040 100%)'},
+ einhorn:{name:'Einhorn',e:'🦄',rarity:'legendary',grad:'linear-gradient(160deg,#ff9cee 0%,#b28dff 30%,#85e3ff 60%,#bffcc6 80%,#fff5ba 100%)'}
 };
+// ===== Seltenheiten, Klassen & Packs =====
+const RAR={
+ common:   {n:'Gewöhnlich',c:'#9ca3af',i:0,ref:1},
+ rare:     {n:'Selten',    c:'#3b82f6',i:1,ref:2},
+ epic:     {n:'Episch',    c:'#a855f7',i:2,ref:5},
+ legendary:{n:'Legendär',  c:'#f59e0b',i:3,ref:15},
+ mythic:   {n:'Mythisch',  c:'#ef4444',i:4,ref:40},
+ secret:   {n:'Geheim',    c:'#ff5cc8',i:5,ref:100}
+};
+// p = Grund-Chance in % (Holz-Pack). Bessere Packs machen seltene Klassen wahrscheinlicher.
+// Doppelte Klassen steigen eine Stufe auf (max. 5) – jede Stufe zählt den Bonus noch einmal.
+const CLASSES={
+ praktikant:  {name:'Praktikant',      e:'🧑‍🎓',r:'common',   p:30,  type:'money',     v:.02},
+ hausmeister: {name:'Hausmeister',     e:'🧹',r:'common',   p:7,   type:'build',     v:.04},
+ arbeiter:    {name:'Arbeiter',        e:'👷',r:'rare',     p:6,   type:'money',     v:.05},
+ sekretaer:   {name:'Sekretärin',      e:'📋',r:'rare',     p:4,   type:'hire',      v:.08},
+ manager:     {name:'Manager',         e:'👔',r:'epic',     p:3.5, type:'speed',     v:.10},
+ buchhalter:  {name:'Buchhalter',      e:'🧮',r:'epic',     p:3,   type:'salary',    v:.10},
+ werbeprofi:  {name:'Werbeprofi',      e:'📣',r:'epic',     p:2.5, type:'ads',       v:.15},
+ makler:      {name:'Börsenmakler',    e:'📈',r:'legendary',p:2,   type:'stock',     v:.15},
+ personalchef:{name:'Personalchefin',  e:'🤝',r:'legendary',p:1.5, type:'applicants',v:.20},
+ architekt:   {name:'Architektin',     e:'📐',r:'legendary',p:1.2, type:'build',     v:.15},
+ investor:    {name:'Investor',        e:'💼',r:'mythic',   p:1,   type:'start',     v:150},
+ krisen:      {name:'Krisenmanager',   e:'🛡️',r:'mythic',   p:.8,  type:'crisis',    v:.25},
+ diajaeger:   {name:'Diamantenjäger',  e:'⛏️',r:'mythic',   p:.4,  type:'dia',       v:.25},
+ ceo:         {name:'CEO',             e:'🦈',r:'secret',   p:.2,  type:'money',     v:.25},
+ wolf:        {name:'Wall-Street-Wolf',e:'🐺',r:'secret',   p:.1,  type:'stock',     v:.40},
+ gans:        {name:'Goldene Gans',    e:'🪿',r:'secret',   p:.05, type:'money',     v:.50}
+};
+const CLASS_MAX=5;
+// Gebäude & Mitarbeiter-Typen werden ebenfalls aus Packs freigeschaltet (Zelt & Allrounder hat man von Anfang an).
+// Zusammen mit den Klassen ergeben alle Chancen im Holz-Pack genau 100 %.
+const UNLOCKS={
+ b_garage: {kind:'build', key:'garage', r:'common',   p:8},
+ b_hut:    {kind:'build', key:'hut',    r:'common',   p:6.5},
+ b_shop:   {kind:'build', key:'shop',   r:'rare',     p:4},
+ b_house:  {kind:'build', key:'house',  r:'rare',     p:3},
+ w_fleissig:{kind:'worker',key:'fleissig',r:'rare',   p:2.5},
+ w_ehrgeizig:{kind:'worker',key:'ehrgeizig',r:'rare', p:2.5},
+ b_office: {kind:'build', key:'office', r:'epic',     p:2.5},
+ b_villa:  {kind:'build', key:'villa',  r:'epic',     p:2},
+ w_talent: {kind:'worker',key:'talent', r:'epic',     p:2},
+ b_hq:     {kind:'build', key:'hq',     r:'legendary',p:1.3},
+ s_d1:     {kind:'special',key:'d1',    r:'legendary',p:1},
+ b_tower:  {kind:'build', key:'tower',  r:'mythic',   p:.5},
+ s_d2:     {kind:'special',key:'d2',    r:'mythic',   p:.3},
+ s_d3:     {kind:'special',key:'d3',    r:'secret',   p:.15},
+ // Höchste Stufen: nur per Upgrade erreichbar – aber nur, wenn man die Karte gezogen hat
+ b_castle: {kind:'build', key:'castle', r:'mythic',   p:.2},
+ b_mega:   {kind:'build', key:'mega',   r:'mythic',   p:.15},
+ b_palace: {kind:'build', key:'palace', r:'secret',   p:.06},
+ b_ufo:    {kind:'build', key:'ufo',    r:'secret',   p:.06},
+ b_planet: {kind:'build', key:'planet', r:'secret',   p:.03}
+};
+const START_UNLOCKS=['tent','allround'];
+const isUnl=k=>(meta.unlocked||START_UNLOCKS).includes(k);
+// Einheitliche Infos für alles, was man aus einem Pack ziehen kann
+function poolInfo(id){
+ if(CLASSES[id]){let c=CLASSES[id];return {e:c.e,name:c.name,r:c.r,p:c.p,group:'Klasse'}}
+ let u=UNLOCKS[id],k=u.key;
+ if(u.kind==='build')return {e:BUILD[k].e,name:BUILD[k].name,r:u.r,p:u.p,group:'Gebäude',txt:'🏗️ Gebäude freigeschaltet'};
+ if(u.kind==='worker')return {e:KINDS[k].e,name:'Mitarbeiter: '+KINDS[k].name,r:u.r,p:u.p,group:'Mitarbeiter',txt:'👷 '+KINDS[k].info};
+ return {e:SPECIALS[k].e,name:SPECIALS[k].name,r:u.r,p:u.p,group:'Spezialist',txt:'💎 '+SPECIALS[k].info};
+}
+const POOL_IDS=()=>[...Object.keys(CLASSES),...Object.keys(UNLOCKS)];
+// Je teurer das Pack, desto größer m: seltene Klassen werden pro Seltenheitsstufe um Faktor m wahrscheinlicher
+const PACKS={
+ holz:   {name:'Holz-Pack',    e:'🪵',cost:10,  m:1,   pg:'linear-gradient(160deg,#d9a066,#8b5a2b 60%,#5e3b17)'},
+ bronze: {name:'Bronze-Pack',  e:'🥉',cost:25,  m:1.15, pg:'linear-gradient(160deg,#f6c08f,#cd7f32 55%,#7a4313)'},
+ silber: {name:'Silber-Pack',  e:'🥈',cost:50,  m:1.3, pg:'linear-gradient(160deg,#ffffff,#c0c7d6 50%,#6f7a8f)'},
+ gold:   {name:'Gold-Pack',    e:'🥇',cost:100, m:1.5,   pg:'linear-gradient(160deg,#fff3a0,#ffc800 50%,#c97f00)'},
+ rubin:  {name:'Rubin-Pack',   e:'♦️',cost:200, m:1.7, pg:'linear-gradient(160deg,#ff8fab,#e0115f 55%,#6a0028)'},
+ diamant:{name:'Diamant-Pack', e:'💎',cost:400, m:1.9, pg:'linear-gradient(160deg,#e0fbff,#4cc9ff 50%,#1d4fd6)'},
+ galaxie:{name:'Galaxie-Pack', e:'🌌',cost:750, m:2.1, pg:'radial-gradient(circle,#fff 0 1px,transparent 1.5px) 0 0/13px 13px,linear-gradient(160deg,#b5179e,#3a0ca3 55%,#10002b)'},
+ drache: {name:'Drachen-Pack', e:'🐉',cost:1200,m:2.35, pg:'linear-gradient(160deg,#ffd60a,#ff6d00 35%,#9d0208 70%,#370617)'},
+ legende:{name:'Legenden-Pack',e:'👑',cost:2000,m:2.6, pg:'conic-gradient(from 20deg,#ff5cc8,#ffd60a,#4cffb0,#4cc9ff,#7b5cff,#ff5cc8)'}
+};
+const DESIGN_PACK={name:'Design-Pack',e:'🎨',cost:30,pg:'linear-gradient(160deg,#4cc9ff,#7b5cff 50%,#ff5cc8)'};
+const classLvl=id=>Math.min(CLASS_MAX,(meta.classes||{})[id]||0);
+// Summe eines Bonus-Typs über alle gezogenen Klassen; Rabatte höchstens 75 %
+const perk=t=>Object.entries(CLASSES).reduce((a,[id,c])=>a+(c.type===t?c.v*classLvl(id):0),0);
+const cut=t=>Math.min(.75,perk(t));
+const pctTxt=v=>(Math.round(v*1000)/10).toString().replace('.',',')+' %';
+const PERK_TXT={money:'Geld',speed:'Arbeitstempo',stock:'Aktien-Ertrag',build:'Baukosten',hire:'Einstellungskosten',salary:'Gehälter',ads:'Werbekosten',applicants:'Bewerber-Chance',crisis:'Krisen-Chance',dia:'Diamanten-Chance',start:'Startgeld'};
+const PERK_DOWN={build:1,hire:1,salary:1,ads:1,crisis:1};
+const perkText=(t,v)=>t==='start'?'+'+euro(v)+' Startgeld':(PERK_DOWN[t]?'−':'+')+pctTxt(v)+' '+PERK_TXT[t];
+function packOdds(pk){
+ let m=PACKS[pk].m,w={},tot=0;
+ for(let id of POOL_IDS()){let c=poolInfo(id);w[id]=c.p*Math.pow(m,RAR[c.r].i);tot+=w[id]}
+ for(let id in w)w[id]=w[id]/tot*100;return w;
+}
 const PACK_COST=30, FREE_TENT_COST=50;
 const RARITY_W={common:60,rare:27,epic:10,legendary:3};
 function loadMeta(){
  let m=null;try{m=JSON.parse(localStorage.getItem('bb_meta'))}catch(e){}
- return Object.assign({diamonds:0,cosmetics:['default'],freeTent:false,equippedBg:'default'},m||{});
+ return Object.assign({diamonds:0,cosmetics:['default'],freeTent:false,equippedBg:'default',classes:{},unlocked:[...START_UNLOCKS],tutorialDone:false},m||{});
 }
 function saveMeta(){try{localStorage.setItem('bb_meta',JSON.stringify(meta))}catch(e){}}
 let meta=loadMeta();
 function applyBg(id){
  let d=BG_DESIGNS[id]||BG_DESIGNS.default;
  document.body.style.backgroundImage='linear-gradient(rgba(255,255,255,.13) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.13) 2px,transparent 2px),'+d.grad;
+ document.body.style.backgroundAttachment='fixed';
+ document.documentElement.style.setProperty('--sky',d.grad);
 }
 applyBg(meta.equippedBg);
 // diamonds/rebirths überleben jetzt dauerhaft (siehe meta) – nur noch rebirths wird pro Reset-Lauf genutzt,
 // Diamanten sind eine Konto-Währung und werden nie mehr auf 0 zurückgesetzt.
-let rebirths=0,specials=[],dayTimer=DAY_TIME;
+let rebirths=0,specials=[],dayTimer=DAY_TIME,playSec=0,boughtSet=new Set();
 Object.defineProperty(window,'diamonds',{get:()=>meta.diamonds,set:v=>{meta.diamonds=v;saveMeta()}});
 const START=100, INCOME_RATE=0.03; // Aktien bringen 3 % ihres Kurses pro Sekunde
 const PAY_EVERY=2.5;               // Sekunden zwischen zwei Auszahlungen (Zahltag)
@@ -555,9 +1006,10 @@ const KINDS={
  ehrgeizig:{name:'Ehrgeizig',e:'💰',w:17,costMult:1.3,start:{money:1,speed:0,pot:0},info:'Startet mit Geld-Boost Stufe 1'},
  talent:{name:'Talentiert',e:'⭐',w:11,costMult:1.5,start:{money:0,speed:0,pot:2},info:'Startet mit Potenzial Stufe 2'}
 };
-function rollKind(){let tot=Object.values(KINDS).reduce((s,k)=>s+k.w,0),r=Math.random()*tot;
- for(let k in KINDS){if(r<KINDS[k].w)return k;r-=KINDS[k].w}
- return 'allround'}
+function rollKind(){let ks=Object.keys(KINDS).filter(isUnl);if(!ks.length)return 'allround';
+ let tot=ks.reduce((s,k)=>s+KINDS[k].w,0),r=Math.random()*tot;
+ for(let k of ks){if(r<KINDS[k].w)return k;r-=KINDS[k].w}
+ return ks[0]}
 const UP={
  money:{name:'Geld-Boost',  e:'💰',max:5,cost:40,grow:2.2,step:.5,info:'+50 % Verdienst pro Stufe'},
  speed:{name:'Arbeitstempo',e:'⚡',max:5,cost:50,grow:2.2,step:.4,info:'+40 % Arbeitstempo pro Stufe'},
@@ -578,26 +1030,26 @@ const bedsText=n=>n===1?'1 Bett':n+' Betten';
 const COLS=14,ROWS=8;
 const newStats=()=>({earned:0,buys:0,sells:0,peak:START,seconds:0,wealth:[START],paid:0,team:0});
 // Alle Kaufpreise bekommen den Aufschlag der Schwierigkeit
-const bCost=t=>BUILD[t].cost*D.cost;          // Gebäude
-const adCost=k=>ADS[k].cost*D.cost;           // Werbung
-const hireCost=()=>WORKER.hire*Math.pow(WORKER.grow,staff.length)*D.cost; // jeder weitere kostet mehr
+const bCost=t=>BUILD[t].cost*D.cost*(1-cut('build'));          // Gebäude
+const adCost=k=>ADS[k].cost*D.cost*(1-cut('ads'));           // Werbung
+const hireCost=()=>WORKER.hire*Math.pow(WORKER.grow,staff.length)*D.cost*(1-cut('hire')); // jeder weitere kostet mehr
 const hireCostOf=kind=>hireCost()*KINDS[kind].costMult; // seltenere Typen kosten mehr
 const upCost=(k,lvl)=>UP[k].cost*Math.pow(UP[k].grow,lvl)*D.cost;         // jede Upgrade-Stufe kostet mehr
-const earnOf=w=>WORKER.base*(1+UP.money.step*w.money)*(1+UP.speed.step*w.speed);
+const earnOf=w=>WORKER.base*(1+UP.money.step*w.money)*(1+UP.speed.step*w.speed)*(1+perk('speed'));
 const potOf=w=>UP.pot.step*w.pot;
-const payOf=w=>WORKER.pay+WORKER.payPerUp*(w.money+w.speed+w.pot);
+const payOf=w=>(WORKER.pay+WORKER.payPerUp*(w.money+w.speed+w.pot))*(1-cut('salary'));
 const upsOf=w=>w.money+w.speed+w.pot;
 const specCost=k=>SPECIALS[k].cost*D.cost;
 const rebirthCost=()=>REBIRTH_COST*Math.pow(5,rebirths)*D.cost;
 // Chance auf Diamanten: Spezial-Mitarbeiter erhöhen sie
-const diaMult=()=>1+specials.reduce((a,k)=>a+SPECIALS[k].boost,0);
+const diaMult=()=>1+specials.reduce((a,k)=>a+SPECIALS[k].boost,0)+perk('dia');
 // Geld-Multiplikator: jeder Rebirth ×1,5, jeder Diamant +1 %
-const moneyMult=()=>Math.pow(REBIRTH_MULT,rebirths)*(1+diamonds*.01);
+const moneyMult=()=>Math.pow(REBIRTH_MULT,rebirths)*(1+diamonds*.01)*(1+perk('money'));
 // Ein Wurf pro Zahltag: P(mindestens n Diamanten) = Chance/(100*n)
 function rollDiamonds(){
  let m=diaMult(),r=Math.random();
  for(let n=DIA_MAX;n>=1;n--){
-  if(r<m/(DIA_BASE*n)){diamonds+=n;
+  if(r<m/(DIA_BASE*n)){diamonds+=n;sfx('diamond');
    addNews('💎 '+(n===1?'Ein Diamant':n+' Diamanten')+' gefunden! Insgesamt: '+diamonds,'good');
    toast('💎 '+(n===1?'Diamant':n+' Diamanten')+' gefunden!');return n}
  }
@@ -605,8 +1057,8 @@ function rollDiamonds(){
 }
 const newStocks=()=>structuredClone(seed).map(s=>{let pr=+(s.price*D.cost).toFixed(2);return {...s,price:pr,fair:pr,history:[pr],dev:0}});
 let stocks=newStocks(),cash=START,day=1,selected='nova',feedItems=[],st=newStats();
-// Startgrundstück: nur ein schlechtes Garagen-Büro – Haus bauen und Mitarbeiter einstellen musst du selbst
-const newLand=()=>({buildings:[{id:1,type:'garage',x:6,y:3,value:bCost('garage')}],staff:[]});
+// Startgrundstück: nur ein Zelt – Büros & andere Gebäude schaltest du über Packs frei
+const newLand=()=>({buildings:[{id:1,type:'tent',x:6,y:3,value:bCost('tent')}],staff:[]});
 let {buildings,staff}=newLand(),tool=null,selB=null,nextBid=2,dragId=null,lastUp=null,view='market';
 
 const $=id=>document.getElementById(id), euro=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
@@ -626,12 +1078,12 @@ let loan=null,bankBlock=0,lastBankMode=null,credit=0;
 const HIRE_ROLL=6; // Sekunden zwischen zwei Würfen
 let applicants=[],rollTimer=0,specHouse={};
 // Je größer dein Team, desto seltener meldet sich ein neuer Bewerber (mindestens 25 %)
-function hireChance(){return Math.max(25,100/Math.pow(2,staff.length+specials.length))}
+function hireChance(){return Math.min(100,Math.max(25,100/Math.pow(2,staff.length+specials.length))*(1+perk('applicants')))}
 function rerollHires(){if(applicants.length<MAX_APPLICANTS&&Math.random()*100<hireChance())applicants.push(rollKind());if(started)renderTeam()}
 const debt=()=>loan?loan.owe:0;
 const wealth=()=>cash+depotValue()-debt();
 // In einer Krise (nur Schwer/Hardcore) kostet die Aktie 60 % ihres normalen Ertrags pro Sekunde
-const incOf=s=>s.crisis>0?-s.price*INCOME_RATE*D.inc*.6:s.price*INCOME_RATE*D.inc;
+const incOf=s=>s.crisis>0?-s.price*INCOME_RATE*D.inc*.6:s.price*INCOME_RATE*D.inc*(1+perk('stock'));
 const incomePerSec=()=>stocks.reduce((a,s)=>a+(s.shares?incOf(s):0),0);
 const incHtml=s=>{let v=incOf(s)*PAY_EVERY;return `<span class="${v<0?'neg':'pos'}">${v<0?'📉 ':'+'}${euro(v)}/Zahltag</span>`};
 const offices=()=>buildings.filter(b=>BUILD[b.type].kind==='office').sort((a,b)=>a.id-b.id);
@@ -639,7 +1091,10 @@ const offices=()=>buildings.filter(b=>BUILD[b.type].kind==='office').sort((a,b)=
 function officeLoad(){let load={},n=staff.length,offs=offices();offs.forEach(o=>load[o.id]=0);
  for(let o of offs){if(!n)break;load[o.id]=1;n--}
  for(let o of offs){let add=Math.min(n,BUILD[o.type].cap-load[o.id]);load[o.id]+=add;n-=add}return load}
-const slots=()=>Object.values(officeLoad()).filter(v=>v>0).length;
+// Aktien-Plätze hängen an den Sternen des Büros: 1–2 ★ = 1 Aktie, 3–4 ★ = 2, 5–6 ★ = 3, 7–8 ★ = 4 (nur Büros mit mindestens 1 Mitarbeiter)
+const stockSlotsOf=type=>Math.ceil(BUILD[type].tier/2);
+const aktienTxt=n=>n+' Aktie'+(n===1?'':'n');
+const slots=()=>{let L=officeLoad();return offices().reduce((a,o)=>a+(L[o.id]>0?stockSlotsOf(o.type):0),0)};
 const ownedCount=()=>stocks.filter(s=>s.shares).length;
 const desks=()=>buildings.filter(b=>BUILD[b.type].kind==='office').reduce((a,b)=>a+BUILD[b.type].cap,0);
 const freeIn=b=>BUILD[b.type].cap-staff.filter(e=>e.house===b.id).length-specials.filter(k=>specHouse[k]===b.id).length;
@@ -649,10 +1104,10 @@ const salary=()=>staff.reduce((a,w)=>a+payOf(w),0)+specials.reduce((a,k)=>a+SPEC
 // Mitarbeiter verdienen nur Geld, wenn du mindestens eine Aktie besitzt (Gehalt kostet trotzdem)
 const staffEarn=()=>stocks.some(s=>s.shares)?staff.reduce((a,w)=>a+earnOf(w),0):0;
 const effPot=s=>s.shares?s.potential+teamBonus():s.potential; // Team-Bonus darf über 100 % gehen
-function fireWorst(reason){if(!staff.length)return;let i=staff.reduce((b,w,j)=>upsOf(w)<upsOf(staff[b])?j:b,0);staff.splice(i,1);if(reason)addNews('😢 Ein Mitarbeiter hat gekündigt – '+reason,'bad')}
+function fireWorst(reason){if(!staff.length)return;sfx('bad');let i=staff.reduce((b,w,j)=>upsOf(w)<upsOf(staff[b])?j:b,0);staff.splice(i,1);if(reason)addNews('😢 Ein Mitarbeiter hat gekündigt – '+reason,'bad')}
 
 let toastTimer;
-function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1900)}
+function toast(t){if(/nicht genug|fehlen|💸|🔒|kein freie|kein aktien-platz|nicht mehr da|nur zwei gleiche|schon besser|nur einer|vertraut dir|zu klein|keine kredite|keine werbung/i.test(t))sfx('error');$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),1900)}
 function addNews(t,kind=''){feedItems.unshift({t,day,kind});feedItems=feedItems.slice(0,15);renderFeed()}
 
 function renderSlots(){
@@ -667,16 +1122,21 @@ function renderStats(){
  $('income').textContent=(net>=0?'+':'')+euro(net);
  $('incBox').title='Alle 2,5 Sekunden Zahltag · Geld-Multiplikator ×'+(+mm.toFixed(2));$('incBox').style.background=net<0?'var(--red)':'';
  $('profit').textContent=(profit>0?'+':'')+euro(profit);$('profit').className=profit>=0?'pos':'neg';
- $('day').textContent='Tag '+day;
- if(D.manualDay){$('next').disabled=false;$('next').textContent='☀️ Nächster Tag';$('next').title='Börsentag weiterschalten'}
- else{$('next').disabled=true;$('next').textContent='⏳ '+mmss(dayTimer);$('next').title='Der Börsentag läuft automatisch weiter – noch '+mmss(dayTimer)+' Minuten'}
+ $('day').textContent=night?(fullMoon?'Vollmond':'Nacht '+day):'Tag '+day;
+ $('dayPill').title=night?(fullMoon?'Vollmond in Nacht '+day+': Glück ×'+String(FULLMOON[diffKey].l).replace('.',',')+' – Aktien fallen weniger, Krisen sind seltener':'Nacht '+day+' – kein Vollmond'):'Börsentag '+day;
+
+ $('dayIcon').innerHTML=night?`<span class="miniMoon ${fullMoon?'full':'crescent'}${bloodGame?' blood':''}"></span>`:(bloodGame?'🩸':'📅');
+ if(night){$('next').disabled=!D.manualDay;$('next').textContent=D.manualDay?'☀️ Morgen':'🌙 '+mmss(nightTimer);
+  $('next').title=D.manualDay?'Nacht beenden – der neue Börsentag beginnt':'Noch '+mmss(nightTimer)+' bis zum Morgen'}
+ else if(D.manualDay){$('next').disabled=false;$('next').textContent='🌙 Nacht';$('next').title='Den Börsentag beenden – es wird Nacht'}
+ else{$('next').disabled=true;$('next').textContent='⏳ '+mmss(dayTimer);$('next').title='Noch '+mmss(dayTimer)+' bis zur Nacht'}
 }
 const devTxt=s=>(s.dev>=0?'▲ ':'▼ ')+Math.abs(s.dev*100).toFixed(1)+'%';
 const devCls=s=>s.dev>=0?'pos':'neg';
 function setLivePrice(s){let d=s.dev<0?s.dev*D.down:s.dev*D.up;d=Math.max(-D.swing,Math.min(D.swing,d));s.price=+(s.fair*(1+d)).toFixed(2);s.history.push(s.price);if(s.history.length>60)s.history.shift()}
 // Jede Sekunde: Kurs wackelt zufällig hoch/runter, wird aber zum Normalpreis zurückgezogen und bleibt innerhalb ±15 %
 // Pech-Faktor: gute Zufalls-Ergebnisse werden kleiner, schlechte größer
-const unluck=v=>v>0?v*D.luck:v*(2-D.luck);
+const unluck=v=>v>0?v*D.luck:v*(2-D.luck)/moonLuck();
 function wobble(s){s.dev+=unluck((Math.random()-.5)*SPEED)-s.dev*SPEED;s.dev=Math.max(-D.swing,Math.min(D.swing,s.dev));setLivePrice(s)}
 function liveMarket(){
  stocks.forEach(s=>{$('p-'+s.id).textContent=euro(s.price);let c=$('c-'+s.id);c.textContent=devTxt(s);c.className='change '+devCls(s);
@@ -693,7 +1153,7 @@ function checkLose(){
  if(!started||!D.loseAt||cash>=D.loseAt)return false;
  gameOver();return true;
 }
-function gameOver(){
+function gameOver(){sfx('gameover');if(vs&&!vs.over){vsSend({t:'vsGiveUp',bankrupt:true});started=false;let r=calcReward();r.total=0;vs.over=true;r.vs={win:false,why:'bankrupt',target:vs.target,oppW:vs.oppW,base:0};showEnd(r);$('endSub').textContent='⚔️ 1 gegen 1 · Du bist pleite gegangen – dein Gegner gewinnt.';return}
  started=false;
  $('goText').textContent='Dein Kontostand ist unter '+euro(D.loseAt)+' gefallen – auf '+D.e+' '+D.name+' bist du damit pleite.';
  $('goStats').innerHTML=`<div class="sg"><span>📅 Tag erreicht</span><b>${day}</b></div>
@@ -740,11 +1200,13 @@ function renderLand(){
   el.ondrop=e=>{e.preventDefault();dropOn(x,y)};
  });
  const toolHtml=kind=>Object.entries(BUILD).filter(([,t])=>t.kind===kind).map(([k,t])=>{
-  let info=kind==='office'?(t.cap===1?'1 Platz':t.cap+' Plätze'):bedsText(t.cap);
+  let info=kind==='office'?(t.cap===1?'1 Platz':t.cap+' Plätze')+' · 📦 '+aktienTxt(stockSlotsOf(k)):bedsText(t.cap);
   if(t.mergeOnly)return `<button class="tool locked" disabled title="Nur durch Upgrade erreichbar"><span class="e">${t.e}</span>${t.name}<br><span class="c">🔀 nur Upgrade</span><br><small>${info}</small></button>`;
+  if(!isUnl(k))return `<button class="tool locked" data-lock="${k}" title="Noch gesperrt – ziehe es aus einem Pack im Shop"><span class="e" style="filter:grayscale(1) opacity(.5)">${t.e}</span>${t.name}<br><span class="c">🔒 aus Packs</span><br><small>${info}</small></button>`;
   return `<button class="tool ${tool===k?'active':''} ${!canAfford(bCost(k))?'poor':''}" data-t="${k}"><span class="e">${t.e}</span>${t.name}<br><span class="c">${euro(bCost(k))}</span><br><small>${info}</small></button>`}).join('');
  $('toolsOffice').innerHTML=toolHtml('office');$('toolsHouse').innerHTML=toolHtml('house');
  document.querySelectorAll('.tool[data-t]').forEach(el=>el.onclick=()=>{tool=tool===el.dataset.t?null:el.dataset.t;selB=null;renderLand()});
+ document.querySelectorAll('.tool[data-lock]').forEach(el=>el.onclick=()=>toast('🔒 '+BUILD[el.dataset.lock].name+' ist noch gesperrt – ziehe es aus einem Pack im Shop!'));
  renderTeam();renderBInfo();
 }
 function renderTeam(){
@@ -789,7 +1251,7 @@ function hireWorker(i){
  let b=bestHouse();if(!b){toast('Kein freies Bett – baue ein Haus!');return}
  let c=hireCostOf(kind),k=KINDS[kind];
  if(!canAfford(c)){toast(cash<c?'Einstellen kostet '+euro(c)+' – nicht genug Geld! 💸':'🔒 Reserve nötig – noch '+euro(missingFor(c))+' zum Einstellen!');return}
- cashDelta(-c);staff.push({house:b.id,money:k.start.money,speed:k.start.speed,pot:k.start.pot});applicants.splice(i,1);
+ cashDelta(-c);sfx('hire');questEvent('hire');staff.push({house:b.id,money:k.start.money,speed:k.start.speed,pot:k.start.pot});applicants.splice(i,1);
  addNews(k.e+' '+k.name+' für '+euro(c)+' eingestellt – jetzt verbessern!','good');toast(k.e+' '+k.name+' eingestellt!');render();
 }
 function fireWorker(i){
@@ -801,13 +1263,14 @@ function upgradeWorker(i,k){
  if(w[k]>=u.max){toast(u.e+' '+u.name+' ist schon auf Maximum!');return}
  let c=upCost(k,w[k]);
  if(!canAfford(c)){toast(cash<c?u.name+' Stufe '+(w[k]+1)+' kostet '+euro(c)+' – es fehlen '+euro(c-cash)+'! 💸':'🔒 Reserve nötig – noch '+euro(missingFor(c))+' für '+u.name+'!');return}
- cashDelta(-c);w[k]++;
+ cashDelta(-c);w[k]++;sfx('level');
  addNews(u.e+' '+u.name+' auf Stufe '+w[k]+' verbessert ('+euro(c)+').','good');
  toast(u.e+' '+u.name+' → Stufe '+w[k]+'!');render();
 }
 function renderSpecials(){
  let freeD=desks()-staff.length-specials.length,beds=freeResidents();
  $('specials').innerHTML=Object.entries(SPECIALS).map(([k,sp])=>{
+  if(!isUnl(k))return `<div class="diarow" style="opacity:.6"><span class="de" style="filter:grayscale(1)">${sp.e}</span><span class="dt"><b>${sp.name}</b><br><span class="muted">🔒 Noch gesperrt – aus Packs ziehen</span></span></div>`;
   let have=specials.includes(k),c=specCost(k);
   let block=have?null:freeD<=0?'🏢 Büro voll':beds<=0?'🛏️ kein Bett':!canAfford(c)?(cash<c?'💸 '+euro(c-cash)+' fehlen':'🔒 Reserve: '+euro(missingFor(c))+' fehlen'):null;
   return `<div class="diarow ${have?'have':''}" title="${sp.name}: ${sp.info}, Gehalt ${euro(sp.pay*PAY_EVERY)}/Zahltag">
@@ -832,22 +1295,23 @@ function renderDia(){
  $('rbBtn').onclick=doRebirth;
 }
 function hireSpecial(k){
- let sp=SPECIALS[k];
+ let sp=SPECIALS[k];if(!isUnl(k)){toast('🔒 '+sp.name+' ist noch gesperrt!');return}
  if(specials.includes(k)){toast(sp.name+' ist schon in deinem Team!');return}
  if(staff.length+specials.length>=desks()){toast('Kein freier Arbeitsplatz – baue ein Büro!');return}
  let b=bestHouse();if(!b){toast('Kein freies Bett – baue ein Haus!');return}
  let c=specCost(k);
  if(!canAfford(c)){toast(cash<c?sp.name+' kostet '+euro(c)+' – es fehlen '+euro(c-cash)+'! 💸':'🔒 Reserve nötig – noch '+euro(missingFor(c))+' für '+sp.name+'!');return}
- cashDelta(-c);specials.push(k);specHouse[k]=b.id;
+ cashDelta(-c);specials.push(k);specHouse[k]=b.id;sfx('hire');questEvent('hire');
  addNews(sp.e+' '+sp.name+' für '+euro(c)+' eingestellt – '+sp.info+'!','good');toast(sp.e+' '+sp.name+' eingestellt!');render();
 }
 function doRebirth(){
+ if(vs){toast('♻️ Im 1 gegen 1 gibt es keinen Rebirth.');return}
  let c=rebirthCost();
  if(cash<c){toast('Rebirth kostet '+euro(c)+'! 💸');return}
- if(!confirm('♻️ Rebirth für '+euro(c)+'?\n\nDu verlierst: Geld, Grundstück, Team und alle Aktien.\nDu behältst: '+diamonds+' Diamanten und bekommst dauerhaft ×'+(+(moneyMult()*REBIRTH_MULT).toFixed(2))+' Geld.'))return;
- rebirths++;
- stocks=newStocks();cash=START;day=1;selected='nova';st=newStats();({buildings,staff}=newLand());
- specials=[];specHouse={};tool=null;selB=null;nextBid=2;loan=null;bankBlock=0;lastBankMode=null;credit=0;rollTimer=0;applicants=[];dayTimer=DAY_TIME;rerollHires();
+ if(!confirm('♻️ Rebirth für '+euro(c)+'?\n\nDu verlierst: Geld, Grundstück, Team und alle Aktien.\nDu behältst: '+diamonds+' Diamanten und den aktuellen Tag ('+day+') und bekommst dauerhaft ×'+(+(moneyMult()*REBIRTH_MULT).toFixed(2))+' Geld.'))return;
+ rebirths++;sfx('rebirth');
+ stocks=newStocks();cash=START+perk('start');selected='nova';st=newStats();({buildings,staff}=newLand()); // Tag, Tageszeit & Nacht laufen weiter
+ specials=[];specHouse={};tool=null;selB=null;nextBid=2;loan=null;bankBlock=0;lastBankMode=null;credit=0;rollTimer=0;applicants=[];rerollHires();nightUI();
  addNews('♻️ Rebirth Nr. '+rebirths+'! Alles auf Anfang – dafür jetzt ×'+(+moneyMult().toFixed(2))+' Geld.','good');
  toast('♻️ Rebirth! Jetzt ×'+(+moneyMult().toFixed(2))+' Geld');render();
 }
@@ -855,19 +1319,21 @@ function renderBInfo(){
  let b=buildings.find(b=>b.id===selB),el=$('bInfo');
  if(!b){el.innerHTML=tool?`<b>${BUILD[tool].e} ${BUILD[tool].name}</b> ausgewählt – klicke auf eine freie Wiese.<br><small>Auf ein gleiches Gebäude = ✨ Upgrade. Auf ein schlechteres Gebäude derselben Art = 🔨 Umbau (die Hälfte vom alten wird angerechnet). Nochmal auf das Gebäude im Menü klicken zum Abwählen.</small>`:'<b>💡 Tipp</b><br><small>Baue ein Büro für Arbeitsplätze und ein Haus für Bewohner – dann kannst du Mitarbeiter einstellen. Zwei gleiche Gebäude aufeinander ergeben die nächste Stufe!</small>';return}
  let t=BUILD[b.type],used=t.kind==='house'?t.cap-freeIn(b):null;
- let up=t.next?`✨ Noch ein ${t.name} drauf → <b>${BUILD[t.next].e} ${BUILD[t.next].name}</b>`:'👑 Höchste Stufe erreicht!';
- el.innerHTML=`<span class="e">${t.e}</span><b>${t.name}</b> <span style="color:var(--yellow)">${stars(t.tier)}</span><br><small>${t.kind==='office'?(t.cap===1?'1 Arbeitsplatz':t.cap+' Arbeitsplätze'):used+' von '+bedsText(t.cap)+' belegt – jeder Mitarbeiter kann hier wohnen'}</small><div style="clear:both;font-size:12px;margin:6px 0">${up}</div><button class="btn red" id="demolish" style="width:100%;padding:6px">🧨 Abreißen · +${euro(b.value/2)}</button>`;
+ let up=!t.next?'👑 Höchste Stufe erreicht!':isUnl(t.next)?`✨ Noch ein ${t.name} drauf → <b>${BUILD[t.next].e} ${BUILD[t.next].name}</b>`:`🔒 Upgrade zu <b>${BUILD[t.next].e} ${BUILD[t.next].name}</b> erst, wenn du die Karte aus einem Pack gezogen hast`;
+ el.innerHTML=`<span class="e">${t.e}</span><b>${t.name}</b> <span style="color:var(--yellow)">${stars(t.tier)}</span><br><small>${t.kind==='office'?(t.cap===1?'1 Arbeitsplatz':t.cap+' Arbeitsplätze')+' · 📦 '+aktienTxt(stockSlotsOf(b.type))+(officeLoad()[b.id]>0?'':' (sobald hier jemand arbeitet)'):used+' von '+bedsText(t.cap)+' belegt – jeder Mitarbeiter kann hier wohnen'}</small><div style="clear:both;font-size:12px;margin:6px 0">${up}</div><button class="btn red" id="demolish" style="width:100%;padding:6px">🧨 Abreißen · +${euro(b.value/2)}</button>`;
  $('demolish').onclick=()=>demolish(b.id);
 }
 function bestHouse(){return buildings.find(b=>BUILD[b.type].kind==='house'&&freeIn(b)>0)}
 // Zwei gleiche Gebäude verschmelzen → nächste Stufe. Mitarbeiter aus dem Haus steigen mit auf.
+const lockedUpTxt=n=>'🔒 Upgrade zu '+n.e+' '+n.name+' gesperrt – ziehe erst die Karte „'+n.name+'“ aus einem Pack!';
 function merge(tgt,src,paid){
  let t=BUILD[tgt.type];
  if(!t.next){toast('👑 '+t.name+' ist schon die höchste Stufe!');return false}
  let n=BUILD[t.next];
+ if(!isUnl(t.next)){toast(lockedUpTxt(n));return false}
  tgt.type=t.next;tgt.value+=src?src.value:paid;
  if(src){staff.forEach(e=>{if(e.house===src.id)e.house=tgt.id});buildings=buildings.filter(b=>b.id!==src.id)}
- lastUp=tgt.id;selB=tgt.id;
+ lastUp=tgt.id;selB=tgt.id;sfx('upgrade');questEvent('merge');
  addNews('✨ Upgrade! '+t.e+' + '+t.e+' = '+n.e+' '+n.name,'good');toast('✨ Upgrade: '+n.e+' '+n.name+'!');
  return true;
 }
@@ -875,13 +1341,14 @@ const canReplace=(b,type)=>BUILD[type].kind===BUILD[b.type].kind&&BUILD[type].ti
 const replacePrice=(b,type)=>Math.max(0,bCost(type)-b.value/2);
 function replaceBuilding(b,type,paid){
  let ot=BUILD[b.type],nt=BUILD[type];
- b.type=type;b.value=bCost(type);
+ b.type=type;b.value=bCost(type);sfx('build');
  lastUp=b.id;selB=b.id;
  addNews('🔨 '+ot.e+' '+ot.name+' → '+nt.e+' '+nt.name+' umgebaut (−'+euro(paid)+')','good');toast('🔨 Umgebaut: '+nt.e+' '+nt.name+'!');
 }
 function tileClick(x,y){
  let b=buildings.find(b=>b.x===x&&b.y===y);
  if(b&&tool&&b.type===tool&&BUILD[b.type].next){
+  if(!isUnl(BUILD[tool].next)){toast(lockedUpTxt(BUILD[BUILD[tool].next]));return}
   let t=BUILD[tool],c=bCost(tool);if(!canAfford(c)){toast(cash<c?'Nicht genug Geld für '+t.name+'! 💸':'🔒 Reserve nötig – noch '+euro(missingFor(c))+' für '+t.name+'!');return}
   cashDelta(-c);merge(b,null,c);if(cash<c)tool=null;render();return;
  }
@@ -897,21 +1364,21 @@ function tileClick(x,y){
  let t=BUILD[tool];
  let c=bCost(tool);
  if(!canAfford(c)){toast(cash<c?'Nicht genug Geld für '+t.name+'! 💸':'🔒 Reserve nötig – noch '+euro(missingFor(c))+' für '+t.name+'!');return}
- cashDelta(-c);buildings.push({id:nextBid++,type:tool,x,y,value:c});addNews('🏗️ '+t.name+' gebaut!','trade');toast(t.e+' '+t.name+' gebaut!');
+ cashDelta(-c);buildings.push({id:nextBid++,type:tool,x,y,value:c});sfx('build');questEvent('build');addNews('🏗️ '+t.name+' gebaut!','trade');toast(t.e+' '+t.name+' gebaut!');
  if(cash<c)tool=null;
  render();
 }
 function dropOn(x,y){
  let src=buildings.find(b=>b.id===dragId),tgt=buildings.find(b=>b.x===x&&b.y===y);dragId=null;
  if(!src||tgt===src)return;
- if(!tgt){src.x=x;src.y=y;selB=src.id}
+ if(!tgt){src.x=x;src.y=y;selB=src.id;sfx('pop')}
  else if(tgt.type===src.type){if(!merge(tgt,src))return}
  else{toast('Nur zwei gleiche Gebäude kann man upgraden!');return}
  render();
 }
 function demolish(id){
  let b=buildings.find(b=>b.id===id),t=BUILD[b.type];
- buildings=buildings.filter(x=>x.id!==id);cashDelta(b.value/2);selB=null;
+ buildings=buildings.filter(x=>x.id!==id);cashDelta(b.value/2);selB=null;sfx('demolish');
  let gone=staff.filter(e=>e.house===id).length;staff=staff.filter(e=>e.house!==id);
  while(staff.length>desks()){fireWorst();gone++}
  addNews('🧨 '+t.name+' abgerissen'+(gone?' – '+gone+' Mitarbeiter weg':'')+'.','bad');render();
@@ -983,23 +1450,23 @@ function floatText(t,neg){let f=document.createElement('span');f.className='floa
 
 // Im Duo sind Aktien & Geld gemeinsam: der Host führt Käufe/Verkäufe/Werbung aus, der Gast schickt nur eine Anfrage.
 $('buy').onclick=()=>{let s=stock();if(s.shares){toast('Die hast du schon – pro Firma nur eine!');return}
- if(ownedCount()>=slots()){toast('Kein Aktien-Platz frei – du brauchst ein Büro mit Mitarbeiter! 🏢👷');return}
+ if(ownedCount()>=slots()){toast('Kein Aktien-Platz frei – baue mehr Büros oder verbessere sie (mehr ⭐ = mehr Aktien)! 🏢👷');return}
  if(!canAfford(s.price)){toast(cash<s.price?'Nicht genug Geld! 💸':'🔒 Du brauchst eine Reserve von '+euro(D.loseAt)+' – noch '+euro(missingFor(s.price))+' nötig!');return}
- if(duo&&duo.role==='guest'){duoSend({t:'buy',id:s.id});return}
+ if(duo&&duo.role==='guest'){sfx('buy');duoSend({t:'buy',id:s.id});return}
  execBuy(s.id)};
 function execBuy(id){
  let s=stocks.find(x=>x.id===id);if(!s||s.shares)return;
  if(ownedCount()>=slots())return;
  if(!canAfford(s.price))return;
- cash-=s.price;s.shares=1;st.buys++;addNews('🛒 '+s.name+' gekauft! +'+euro(incOf(s)*PAY_EVERY)+'/Zahltag','trade');toast('✓ '+s.name+' gekauft!');bump('incBox');render();
+ cash-=s.price;s.shares=1;s.ever=1;s.buyPrice=s.price;boughtSet.add(id);st.buys++;sfx('buy');questEvent('buy');addNews('🛒 '+s.name+' gekauft! +'+euro(incOf(s)*PAY_EVERY)+'/Zahltag','trade');toast('✓ '+s.name+' gekauft!');bump('incBox');render();
  if(duo&&duo.role==='host')broadcastState();
 }
 $('sell').onclick=()=>{let s=stock();if(!s.shares){toast('Du besitzt diese Aktie nicht.');return}
- if(duo&&duo.role==='guest'){duoSend({t:'sell',id:s.id});return}
+ if(duo&&duo.role==='guest'){sfx('sell');duoSend({t:'sell',id:s.id});return}
  execSell(s.id)};
 function execSell(id){
  let s=stocks.find(x=>x.id===id);if(!s||!s.shares)return;
- cash+=s.price;s.shares=0;st.sells++;addNews('💰 '+s.name+' für '+euro(s.price)+' verkauft.','trade');toast(s.name+' verkauft.');render();
+ if(s.buyPrice&&s.price>s.buyPrice)questEvent('sellProfit');cash+=s.price;s.shares=0;st.sells++;sfx('sell');addNews('💰 '+s.name+' für '+euro(s.price)+' verkauft.','trade');toast(s.name+' verkauft.');render();
  if(duo&&duo.role==='host')broadcastState();
 }
 // Werbe-Knöpfe einmal bauen (nicht jede Sekunde neu, damit Klicks nicht verloren gehen)
@@ -1012,7 +1479,7 @@ buildAdButtons();
 function runAd(k){
  if(!D.ads){toast('💀 Im Hardcore-Modus gibt es keine Werbung!');return}
  let s=stock(),a=ADS[k],c=adCost(k);if(!canAfford(c)){toast(cash<c?'Du brauchst '+euro(c)+' für '+a.name+'.':'🔒 Reserve von '+euro(D.loseAt)+' nötig – noch '+euro(missingFor(c))+' fehlen für '+a.name+'.');return}
- if(duo&&duo.role==='guest'){duoSend({t:'ad',k,id:s.id});return}
+ if(duo&&duo.role==='guest'){sfx('ad');duoSend({t:'ad',k,id:s.id});return}
  execAd(k,s.id);
 }
 function execAd(k,id){
@@ -1021,12 +1488,12 @@ function execAd(k,id){
  cash-=c;let hype=a.hype,viral=a.viral&&Math.random()<a.viral*D.luck;if(viral)hype+=15;
  s.interest=Math.min(100,s.interest+hype);s.potential=Math.min(99,s.potential+a.pot);s.ad+=a.long;
  s.hype=(s.hype||0)+hype;                                   // wirkt am nächsten Tag auf den Kurs
- s.dev=Math.min(D.swing,s.dev+hype*.003);setLivePrice(s);  // kleiner Sofort-Effekt auf den Live-Kurs
+ s.dev=Math.min(D.swing,s.dev+hype*.003);setLivePrice(s);sfx(viral?'viral':'ad');questEvent('ad');  // kleiner Sofort-Effekt auf den Live-Kurs
  addNews(viral?'🔥 '+s.name+' geht viral! +'+hype+' Interesse':a.e+' '+a.name+' für '+s.name+' – +'+hype+' Interesse'+(a.pot?', +'+a.pot+' Potenzial':''),'good');
  toast(viral?'🔥 VIRAL! '+s.name+' ist überall!':a.e+' '+a.name+' gestartet!');render();
  if(duo&&duo.role==='host')broadcastState();
 }
-function nextDay(){
+function nextDay(){sfx('day');
  day++;dayTimer=DAY_TIME;
  stocks.forEach(s=>{
   let old=s.interest;
@@ -1034,9 +1501,9 @@ function nextDay(){
   if(s.ad>0&&day%2===0)s.potential=Math.min(99,s.potential+Math.min(.35,s.ad*.035));
   // Team-Bonus wirkt nur auf eigene Aktien und lässt deren Kurs schneller steigen
   let demand=(s.interest-old+(s.hype||0))*.42;s.hype=0;let quality=(s.potential-s.base)*.012+Math.min(1.5,(effPot(s)-s.potential)*.03),noise=unluck((Math.random()-.5)*5.2*D.vol);
-  let move=Math.max(-10*D.vol,Math.min(10*D.vol,demand+quality+noise));move=(move<0?move*D.down:move*D.up)+D.drift;move=Math.max(-18,Math.min(18,move));
+  let move=Math.max(-10*D.vol,Math.min(10*D.vol,demand+quality+noise));move=(move<0?move*D.down/moonLuck():move*D.up)+(D.drift<0?D.drift/moonLuck():D.drift);move=Math.max(-18,Math.min(18,move));
   s.fair=Math.max(2,s.fair*(1+move/100));setLivePrice(s);
-  if(Math.random()<.16){let up=Math.random()<.5*D.luck;s.interest=Math.max(5,Math.min(100,s.interest+(up?1:-1)*(5+Math.random()*10)));
+  if(Math.random()<.16){let up=Math.random()<Math.min(.85,.5*D.luck*moonLuck());s.interest=Math.max(5,Math.min(100,s.interest+(up?1:-1)*(5+Math.random()*10)));
    addNews(up?'🚀 Gute Nachrichten für '+s.name+'!':'⚠️ Schlechte Stimmung bei '+s.name+'.',up?'good':'bad')}
  });
  // Shop-Restock: zum neuen Börsentag meldet sich garantiert ein neuer Bewerber
@@ -1045,9 +1512,35 @@ function nextDay(){
  addNews('🛒 Shop aufgefüllt – ein neuer Bewerber ist da!','good');
  render();
 }
+function startNight(){
+ if(night)return;
+ night=true;nightTimer=NIGHT_TIME;fullMoon=Math.random()<FULLMOON[diffKey].p;questEvent('night');
+ moonPhase=fullMoon?'🌕':['🌒','🌓','🌔','🌖','🌗','🌘'][Math.floor(Math.random()*6)];
+ if(fullMoon){let l=FULLMOON[diffKey].l;sfx('fullmoon');
+  addNews('🌕 Vollmond! Diese Nacht bringt Glück ×'+String(l).replace('.',',')+' – Aktien fallen weniger.','good');toast('🌕 Vollmond – Glück ×'+String(l).replace('.',',')+'!')}
+ else{sfx('night');addNews(moonPhase+' Die Nacht bricht herein – die Börse schläft, die Kurse wackeln leise weiter.');toast(moonPhase+' Es wird Nacht …')}
+ nightUI();render();
+ if(duo&&duo.role==='host')broadcastState();
+}
+function endNight(){
+ if(!night)return;
+ nextDay();              // Kursbewegung über Nacht – mit Vollmond-Glück, falls es Vollmond war
+ night=false;fullMoon=false;nightTimer=0;
+ toast('☀️ Guten Morgen! Tag '+day+' beginnt.');
+ nightUI();render();
+ if(duo&&duo.role==='host')broadcastState();
+}
+function nightUI(){
+ document.body.classList.toggle('night',started&&night);document.body.classList.toggle('blood',started&&bloodGame);
+ let m=$('moon');m.className=night?(fullMoon?'full':'crescent')+(bloodGame?' blood':''):'hidden';
+ m.title=night?(fullMoon?'Vollmond – Glück ×'+String(FULLMOON[diffKey].l).replace('.',','):'Nacht – kein Vollmond'):'';
+ let dp=$('dayPill');dp.classList.toggle('moonFull',night&&fullMoon);dp.classList.toggle('moonNight',night&&!fullMoon);
+}
 $('next').onclick=()=>{
- if(!D.manualDay){toast('⏳ Hier läuft der Börsentag von allein – noch '+mmss(dayTimer)+'!');return}
- nextDay();
+ if(duo&&duo.role==='guest'){toast('🌙 Den Tag steuert der Host.');return}
+ if(!D.manualDay&&!night){toast('⏳ Hier läuft der Börsentag von allein – noch '+mmss(dayTimer)+' bis zur Nacht!');return}
+ if(!D.manualDay&&night){toast('🌙 Die Nacht dauert noch '+mmss(nightTimer)+'.');return}
+ if(night)endNight();else startNight();
 };
 $('tabMarket').onclick=()=>setView('market');$('tabLand').onclick=()=>setView('land');
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(tool||selB)){tool=null;selB=null;renderLand()}});
@@ -1062,12 +1555,24 @@ let duo=null,createMode='solo';
 const ROOM_TTL=10*60*1000;
 function loadRooms(){let r=null;try{r=JSON.parse(localStorage.getItem('bb_rooms'))}catch(e){}return r||{}}
 function saveRooms(r){try{localStorage.setItem('bb_rooms',JSON.stringify(r))}catch(e){}}
-function registerRoom(code,diffK){let r=loadRooms();r[code]={diff:diffK,ts:Date.now()};saveRooms(r)}
+const DUO_MAX=2;
+function registerRoom(code,diffK,locked,players){let r=loadRooms(),now=Date.now();for(let c in r)if(now-r[c].ts>=ROOM_TTL)delete r[c];r[code]={diff:diffK,ts:Date.now(),locked:!!locked,players:players||1};saveRooms(r)}
+// Gruppen-Liste: jeder Host kündigt seine Gruppe jede Sekunde auf einem gemeinsamen Kanal an (zuverlässiger als localStorage zwischen Tabs)
+const lobbyChan=new BroadcastChannel('bb-lobby');let seenRooms={};
+lobbyChan.onmessage=e=>{let m=e.data;
+ if(m.t==='room')seenRooms[m.id]={...m,seen:Date.now()};
+ else if(m.t==='roomGone')delete seenRooms[m.id];
+ else if(m.t==='who')syncRoom();
+ if(!$('joinScreen').classList.contains('hidden'))renderOpenRooms();
+};
+function syncRoom(){if(duo&&duo.role==='host'&&!started)lobbyChan.postMessage({t:'room',id:duo.roomId,diff:duo.pendingDiff,mode:duo.mode,target:duo.target,locked:duo.locked,players:duo.guestConnected?2:1,code:duo.locked?null:duo.code})}
+function roomGone(){if(duo&&duo.role==='host')lobbyChan.postMessage({t:'roomGone',id:duo.roomId})}
 function unregisterRoom(code){let r=loadRooms();delete r[code];saveRooms(r)}
-function listOpenRooms(){let r=loadRooms(),now=Date.now(),out={};for(let c in r)if(now-r[c].ts<ROOM_TTL)out[c]=r[c];saveRooms(out);return out}
+// Nur lesen, nie zurückschreiben: andere Tabs sehen neue Einträge leicht verzögert – ein Zurückschreiben würde frische Gruppen löschen
+function listOpenRooms(){let now=Date.now();for(const id in seenRooms)if(now-seenRooms[id].seen>3500)delete seenRooms[id];return seenRooms}
 function genCode(){let letters='ABCDEFGHJKLMNPQRSTUVWXYZ',c='';for(let i=0;i<4;i++)c+=letters[Math.floor(Math.random()*letters.length)];return c}
 function duoSend(msg){if(duo)duo.chan.postMessage(Object.assign({from:duo.role},msg))}
-function leaveDuo(){if(duo){if(duo.role==='host')unregisterRoom(duo.code);try{duo.chan.close()}catch(e){}duo=null}}
+function leaveDuo(){if(duo){try{duoSend({t:'leave',gid:duo.gid})}catch(e){}clearTimeout(duo.ackTimer);if(duo.role==='host')roomGone();try{duo.chan.close()}catch(e){}duo=null}}
 function updateDuoLandUI(){
  let on=!!duo;
  $('landWallDiv').classList.toggle('hidden',!on);document.querySelector('.landgrid').classList.toggle('duo',on);$('otherLandSide').classList.toggle('hidden',!on);$('myLandTitle').classList.toggle('hidden',!on);
@@ -1086,140 +1591,621 @@ function renderOtherLand(){
  $('mapOther').innerHTML=cells.join('');
  $('otherLandTitle').innerHTML='<span class="duoDot on"></span>'+(duo.role==='host'?'Mitspieler':'Host')+'-Grundstück · '+ost.length+' 👷';
 }
-function broadcastState(){if(duo&&duo.role==='host')duoSend({t:'state',stocks,cash,day,dayTimer,rebirths,diamonds:meta.diamonds})}
-function adoptState(m){stocks=m.stocks;cash=m.cash;day=m.day;dayTimer=m.dayTimer;rebirths=m.rebirths;if(m.diamonds!==meta.diamonds){meta.diamonds=m.diamonds;saveMeta()}render()}
+function broadcastState(){if(duo&&duo.role==='host')duoSend({t:'state',stocks,cash,day,dayTimer,rebirths,diamonds:meta.diamonds,night,fullMoon,nightTimer,moonPhase})}
+function adoptState(m){stocks=m.stocks;cash=m.cash;day=m.day;dayTimer=m.dayTimer;rebirths=m.rebirths;let wasNight=night;night=!!m.night;fullMoon=!!m.fullMoon;nightTimer=m.nightTimer||0;moonPhase=m.moonPhase||moonPhase;if(wasNight!==night){nightUI();if(night&&fullMoon){sfx('fullmoon');toast('🌕 Vollmond – Glück!')}else if(night)sfx('night')};if(m.diamonds!==meta.diamonds){meta.diamonds=m.diamonds;saveMeta()}render()}
 function handleDuoMsg(m){
  if(!duo||m.from===duo.role)return;
  if(duo.role==='host'){
   switch(m.t){
    case 'join':
-    duo.guestConnected=true;$('duoDotGuest')?.classList.add('on');$('duoStartBtn')?.classList.remove('hidden');
-    duoSend({t:'joined_ack'});break;
+    if(started||duo.guestConnected){duoSend({t:'full',gid:m.gid});break}
+    duo.guestConnected=true;duo.guestId=m.gid;$('duoDotGuest')?.classList.add('on');$('duoStartBtn')?.classList.remove('hidden');
+    duoSend({t:'joined_ack',diff:duo.pendingDiff,mode:duo.mode,target:duo.target,gid:m.gid});syncRoom();duoWaitUI();sfx('hire');break;
+   case 'leave':
+    if(m.gid&&duo.guestId&&m.gid!==duo.guestId)break;
+    if(!started){duo.guestConnected=false;$('duoDotGuest').classList.remove('on');$('duoStartBtn').classList.add('hidden');syncRoom();duoWaitUI();toast('👋 Dein Mitspieler hat die Gruppe verlassen.')}
+    else toast('👋 Dein Mitspieler hat das Spiel verlassen.');break;
    case 'cashDelta':cash+=m.delta;broadcastState();break;
    case 'buy':execBuy(m.id);break;
    case 'sell':execSell(m.id);break;
    case 'ad':execAd(m.k,m.id);break;
    case 'land':duo.partnerLand={buildings:m.buildings,staff:m.staff};if(view==='land')renderOtherLand();break;
+   case 'end':if(started)finishGame(m.r,false);break;
   }
  }else{
   switch(m.t){
-   case 'joined_ack':duo.guestConnected=true;break;
+   case 'joined_ack':if(m.gid&&m.gid!==duo.gid)break;duo.guestConnected=true;clearTimeout(duo.ackTimer);$('duoDotHost').classList.add('on');
+    duo.mode=m.mode;duo.target=m.target;$('duoWaitTitle').textContent=m.mode==='versus'?'⚔️ Duell beigetreten!':'Beigetreten!';$('duoWaitText').textContent=(m.mode==='versus'?'1 gegen 1 bis '+euro(m.target)+' Vermögen – ':'')+'Warte, bis der Host startet … ('+DIFF[m.diff].e+' '+DIFF[m.diff].name+')';duoWaitUI();sfx('hire');break;
+   case 'full':if(m.gid===duo.gid&&!duo.guestConnected){clearTimeout(duo.ackTimer);leaveDuo();$('duoWaitScreen').classList.add('hidden');renderOpenRooms();$('joinScreen').classList.remove('hidden');toast('🚫 Diese Gruppe ist schon voll ('+DUO_MAX+'/'+DUO_MAX+').')}break;
+   case 'leave':if(!started){leaveDuo();$('duoWaitScreen').classList.add('hidden');showLobby();toast('🚪 Der Host hat die Gruppe geschlossen.')}else toast('👋 Der Host hat das Spiel verlassen.');break;
    case 'started':adoptStartedState(m);break;
-   case 'state':adoptState(m);break;
+   case 'vsStart':{let d=duo;d.target=m.target;startVersus(d,'guest');$('duoWaitScreen').classList.add('hidden');newGame(m.diffKey);vsUI();toast('⚔️ Das Duell beginnt! Ziel: '+euro(m.target));break}
+   case 'state':if(started)adoptState(m);break;
+   case 'end':if(started)finishGame(m.r,false);break;
    case 'land':duo.partnerLand={buildings:m.buildings,staff:m.staff};if(view==='land')renderOtherLand();break;
   }
  }
 }
-function createDuoRoom(diffKey){
+function createDuoRoom(diffKey,mode='duo'){
  let code=genCode();
- duo={code,role:'host',chan:new BroadcastChannel('bb-room-'+code),guestConnected:false,partnerLand:{buildings:[],staff:[]},pendingDiff:diffKey};
+ duo={code,role:'host',chan:new BroadcastChannel('bb-room-'+code),guestConnected:false,partnerLand:{buildings:[],staff:[]},pendingDiff:diffKey,mode,target:vsTarget,locked:meta.roomLocked!==false,roomId:Math.random().toString(36).slice(2,10)};
  duo.chan.onmessage=e=>handleDuoMsg(e.data);
- registerRoom(code,diffKey);
+ syncRoom();
  $('startScreen').classList.add('hidden');
- $('duoWaitTitle').textContent='Gruppe erstellt!';$('duoWaitText').textContent='Gib diesen Code an deinen Mitspieler weiter – er öffnet die Datei im selben Browser und tritt bei:';
+ $('duoWaitTitle').textContent=mode==='versus'?'1 gegen 1 erstellt!':'Gruppe erstellt!';$('duoStartBtn').textContent=mode==='versus'?'⚔️ Duell starten':'🚀 Beide starten';$('duoWaitText').textContent='Gib diesen Code an deinen Mitspieler weiter – er öffnet die Datei im selben Browser und tritt bei:';
  $('duoCodeBox').textContent=code;$('duoDotHost').classList.add('on');$('duoDotGuest').classList.remove('on');$('duoStartBtn').classList.add('hidden');
+ $('roomOpts').classList.remove('hidden');duoWaitUI();
  $('duoWaitScreen').classList.remove('hidden');
 }
 function joinDuoRoom(code){
  code=(code||'').toUpperCase().trim();
  if(code.length!==4){toast('Bitte einen 4-stelligen Code eingeben!');return}
  leaveDuo();
- duo={code,role:'guest',chan:new BroadcastChannel('bb-room-'+code),guestConnected:true,partnerLand:{buildings:[],staff:[]}};
+ duo={code,role:'guest',chan:new BroadcastChannel('bb-room-'+code),guestConnected:false,partnerLand:{buildings:[],staff:[]},gid:Math.random().toString(36).slice(2,9)};
  duo.chan.onmessage=e=>handleDuoMsg(e.data);
- duoSend({t:'join'});
+ duoSend({t:'join',gid:duo.gid});
+ duo.ackTimer=setTimeout(()=>{if(duo&&duo.role==='guest'&&!duo.guestConnected){leaveDuo();$('duoWaitScreen').classList.add('hidden');renderOpenRooms();$('joinScreen').classList.remove('hidden');toast('❌ Keine Gruppe mit dem Code '+code+' gefunden.')}},1500);
  $('joinScreen').classList.add('hidden');
- $('duoWaitTitle').textContent='Beigetreten!';$('duoWaitText').textContent='Warte, bis der Host das Spiel startet…';
+ $('duoWaitTitle').textContent='Verbinde …';$('duoWaitText').textContent='Suche die Gruppe …';
  $('duoCodeBox').textContent=code;$('duoDotHost').classList.remove('on');$('duoDotGuest').classList.add('on');$('duoStartBtn').classList.add('hidden');
+ $('roomOpts').classList.remove('hidden');duoWaitUI();
  $('duoWaitScreen').classList.remove('hidden');
 }
 function adoptStartedState(m){
  diffKey=m.diffKey;D=DIFF[diffKey];
  stocks=m.stocks;cash=m.cash;day=m.day;dayTimer=m.dayTimer;rebirths=m.rebirths;
  if(m.diamonds!==meta.diamonds){meta.diamonds=m.diamonds;saveMeta()}
- selected='nova';feedItems=[];st=newStats();({buildings,staff}=newLand());tool=null;selB=null;nextBid=2;loan=null;bankBlock=0;lastBankMode=null;credit=0;rollTimer=0;applicants=[];specials=[];specHouse={};
+ selected='nova';feedItems=[];st=newStats();({buildings,staff}=newLand());tool=null;selB=null;nextBid=2;loan=null;bankBlock=0;lastBankMode=null;credit=0;rollTimer=0;applicants=[];specials=[];specHouse={};playSec=0;boughtSet=new Set();night=!!m.night;fullMoon=!!m.fullMoon;nightTimer=m.nightTimer||0;moonPhase=m.moonPhase||'🌙';
  if(meta.freeTent)buildings.push({id:nextBid++,type:'tent',x:2,y:0,value:0});
  rerollHires();buildAdButtons();
  $('diffPill').textContent=D.e+' '+D.name;$('diffPill').style.background=D.color;
- $('duoWaitScreen').classList.add('hidden');started=true;updateDuoLandUI();
+ $('duoWaitScreen').classList.add('hidden');$('titleBg').classList.add('hidden');started=true;bloodGame=!!m.blood;updateDuoLandUI();nightUI();
  addNews('🎮 Duo-Spiel auf '+D.e+' '+D.name+' – viel Erfolg zu zweit!');setView('market');toast(D.e+' '+D.name+' – los geht\'s zu zweit!');
 }
+// Wartebildschirm: Code an/aus (nur Host) + Spieler-Anzeige
+function duoWaitUI(){
+ if(!duo)return;let host=duo.role==='host',n=duo.guestConnected?2:1,V=duo.mode==='versus';
+ $('duoLogo').textContent=V?'⚔️':'👥';$('duoGuestLbl').textContent=V?'Gegner':'Mitspieler';
+ $('duoCount').innerHTML='👥 <b>'+n+'</b>/'+DUO_MAX;$('duoCount').classList.toggle('full',n>=DUO_MAX);
+ let locked=host?duo.locked:true;
+ $('lockToggle').classList.toggle('off',host&&!locked);$('lockToggle').classList.toggle('hidden',!host);
+ $('lockIcon').textContent=locked?'🔒':'🔓';$('lockTitle').textContent='Code nötig: '+(locked?'An':'Aus');
+ $('lockSub').textContent=locked?'Nur mit Code beitreten':'Jeder kann ohne Code beitreten';
+ if(host){$('duoWaitText').textContent=duo.guestConnected?(duo.mode==='versus'?'Dein Gegner ist da – Ziel: '+euro(duo.target)+' Vermögen. Los geht\'s!':'Dein Mitspieler ist da – ihr könnt starten!'):(V?'⚔️ Duell bis '+euro(duo.target)+' Vermögen. ':'')+(locked?'Gib diesen Code an deinen '+(V?'Gegner':'Mitspieler')+' weiter – er öffnet die Datei im selben Browser und tritt bei:':'Offene Gruppe: Dein '+(V?'Gegner':'Mitspieler')+' öffnet die Datei im selben Browser und tippt unter „Gruppe beitreten“ einfach auf deine Gruppe.');
+  $('duoCodeBox').classList.toggle('dim',!locked)}
+}
+$('lockToggle').onclick=()=>{if(!duo||duo.role!=='host')return;duo.locked=!duo.locked;meta.roomLocked=duo.locked;saveMeta();syncRoom();duoWaitUI();sfx('pop')};
+// Offene Gruppen alle 2 Sekunden neu einlesen, solange man im Beitreten-Fenster ist
+setInterval(()=>{if(!$('joinScreen').classList.contains('hidden'))renderOpenRooms()},1000);
+setInterval(syncRoom,1000); // Gruppe regelmäßig ankündigen
 $('duoStartBtn').onclick=()=>{
  if(!duo||duo.role!=='host'||!duo.guestConnected)return;
- unregisterRoom(duo.code);
+ roomGone();
+ if(duo.mode==='versus'){let d=duo;startVersus(d,'host');vsSend({t:'vsStart',diffKey:d.pendingDiff,target:d.target});newGame(d.pendingDiff);vsUI();$('duoWaitScreen').classList.add('hidden');return}
  newGame(duo.pendingDiff);
- duoSend({t:'started',diffKey:duo.pendingDiff,stocks,cash,day,dayTimer,rebirths,diamonds:meta.diamonds});
+ duoSend({t:'started',diffKey:duo.pendingDiff,stocks,cash,day,dayTimer,rebirths,diamonds:meta.diamonds,night,fullMoon,nightTimer,moonPhase,blood:bloodGame});
  $('duoWaitScreen').classList.add('hidden');
 };
 $('duoCancel').onclick=()=>{leaveDuo();$('duoWaitScreen').classList.add('hidden');showLobby()};
 
 // ================= LOBBY & SHOP =================
 function showLobby(){
- leaveDuo();started=false;
- ['startScreen','shopScreen','modeScreen','joinScreen','duoWaitScreen','gameOverScreen'].forEach(id=>$(id).classList.add('hidden'));
+ leaveVs();leaveDuo();started=false;
+ ['startScreen','shopScreen','modeScreen','joinScreen','duoWaitScreen','gameOverScreen','endScreen','packOpen'].forEach(id=>$(id).classList.add('hidden'));
  $('lobbyDia').textContent=meta.diamonds;
- $('lobbyScreen').classList.remove('hidden');
+ document.querySelectorAll('.tsPanel').forEach(p=>p.classList.add('hidden'));
+ $('titleBg').classList.remove('hidden');$('lobbyScreen').classList.remove('hidden');document.body.classList.remove('night','blood');bloodGame=false;bloodTick();
+ $('rewardScreen').classList.add('hidden');$('rewDot').classList.toggle('hidden',!rewardsPending());
+ if(meta.tutorialDone&&!dailyShown&&dailyState().can){dailyShown=true;setTimeout(()=>{if(!$('lobbyScreen').classList.contains('hidden'))openRewards('daily')},500)}
 }
+// ===== Shop =====
+let shopTab='packs';
+const pickWeighted=(entries)=>{let tot=entries.reduce((a,e)=>a+e[1],0),r=Math.random()*tot;for(const [k,w] of entries){if(r<w)return k;r-=w}return entries.at(-1)[0]};
+const packArt=(p,w)=>`<div class="packArt" style="--pg:${p.pg};${w?'--w:'+w:''}"><span class="ring"></span><span class="em">${p.e}</span><span class="pn">${p.name.replace('-Pack','').toUpperCase()}</span><span class="crB"></span></div>`;
+const rowGrad=pk=>({holz:'linear-gradient(90deg,#a86b32,#d9a066)',bronze:'linear-gradient(90deg,#b5651d,#f0a35e)',silber:'linear-gradient(90deg,#7d8799,#c9d1e0)',gold:'linear-gradient(90deg,#e0a100,#ffd84d)',rubin:'linear-gradient(90deg,#b3003c,#ff5c8a)',diamant:'linear-gradient(90deg,#1d6fd6,#4cd2ff)',galaxie:'linear-gradient(90deg,#3a0ca3,#b5179e)',drache:'linear-gradient(90deg,#9d0208,#ff8a00)',legende:'linear-gradient(90deg,#ff5cc8,#7b5cff,#4cc9ff)'})[pk];
 function renderShop(){
  $('shopDia').textContent=meta.diamonds;
- $('buyFreeTent').disabled=meta.freeTent||meta.diamonds<FREE_TENT_COST;
- $('buyFreeTent').textContent=meta.freeTent?'✓ Gekauft':FREE_TENT_COST+' 💎';
- $('buyPack').disabled=meta.diamonds<PACK_COST;
- $('bgGrid').innerHTML=Object.entries(BG_DESIGNS).map(([id,d])=>{
-  let owned=meta.cosmetics.includes(id);
-  return `<div class="bgCard ${meta.equippedBg===id?'equipped':''}" data-bg="${id}" style="background:${d.grad};${owned?'':'filter:grayscale(1) brightness(.55)'}">${owned?'':'<span class="lockdot">🔒</span>'}<span>${d.e} ${d.name}</span></div>`;
- }).join('');
- document.querySelectorAll('[data-bg]').forEach(el=>el.onclick=()=>{
+ document.querySelectorAll('#shopTabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===shopTab));
+ let h='';
+ if(shopTab==='packs'){
+  h='<p class="rbxNote">In Packs stecken neue Gebäude, Mitarbeiter-Typen und Klassen mit dauerhaften Boni. Je teurer das Pack, desto besser die Chancen! Doppelte Klassen steigen eine Stufe auf (max. '+CLASS_MAX+').</p>';
+  h+=Object.entries(PACKS).map(([k,p],i)=>{let o=packOdds(k),rare=x=>POOL_IDS().filter(id=>RAR[poolInfo(id).r].i>=x).reduce((a,id)=>a+o[id],0),free=tutOn()&&k==='holz',gift=(meta.freePacks||{})[k]||0;
+   return `<div class="rbxRow" data-pack="${k}" style="--g:${rowGrad(k)}">${gift?'<span class="tag" style="background:#4ade80">🎁 GESCHENK</span>':i===3?'<span class="tag">BELIEBT</span>':i===Object.keys(PACKS).length-1?'<span class="tag">BESTE CHANCEN</span>':''}
+    ${packArt(p)}<div class="info"><div class="nm">${p.name}</div><div class="ds">Legendär oder besser: <b>${pctTxt(rare(3)/100)}</b> · Geheim: <b>${pctTxt(rare(5)/100)}</b></div></div>
+    <button class="rbxPrice ${!free&&!gift&&meta.diamonds<p.cost?'poor':''}" data-pack="${k}">${free||gift?'🎁 GRATIS'+(gift>1?' ×'+gift:''):'💎 '+p.cost}</button></div>`}).join('');
+ }else if(shopTab==='classes'){
+  let types=[...new Set(Object.values(CLASSES).map(c=>c.type))].filter(t=>perk(t)>0);
+  h=`<div class="boniBox"><h4>✨ Deine aktiven Boni (gelten in jedem Spiel)</h4><div class="bl">${types.length?types.map(t=>`<span>${perkText(t,t==='start'?perk(t):(PERK_DOWN[t]?cut(t):perk(t)))}</span>`).join(''):'<i style="color:#666">Noch keine – öffne ein Pack!</i>'}</div></div>`;
+  let own=Object.keys(CLASSES).filter(id=>classLvl(id)).length;
+  h+=`<p class="rbxNote">Sammlung: ${own} / ${Object.keys(CLASSES).length} Klassen</p><div class="clsGrid">`+Object.entries(CLASSES).map(([id,c])=>{
+   let n=(meta.classes||{})[id]||0,lv=classLvl(id),R=RAR[c.r];
+   return `<div class="clsCard ${n?'':'locked'} ${c.r==='secret'?'secret':''}" style="--rc:${R.c}">${n?`<span class="cnt">×${n}</span>`:''}
+    <div class="ce">${c.e}</div><div class="cn">${n||c.r!=='secret'?c.name:'???'}</div><div class="cr">${R.n} · ${pctTxt(c.p/100)}</div>
+    <div class="lv">${'★'.repeat(lv)}${'☆'.repeat(CLASS_MAX-lv)}</div>
+    <div class="cv">${perkText(c.type,c.v*Math.max(1,lv))}${lv?'':' (Stufe 1)'}</div></div>`}).join('')+'</div>';
+  const unlCard=(e,name,r,pc,on,txt,start)=>`<div class="clsCard ${on?'':'locked'}" style="--rc:${r?RAR[r].c:'#22c55e'}">${on?'<span class="cnt">✓</span>':''}<div class="ce">${e}</div><div class="cn">${name}</div>
+   <div class="cr">${start?'Von Anfang an':RAR[r].n+' · '+pctTxt(pc/100)}</div><div class="cv">${on?txt:'🔒 aus Packs ziehen'}</div></div>`;
+  let bl=Object.entries(BUILD),
+   unlOf=k=>Object.entries(UNLOCKS).find(([,u])=>u.key===k);
+  h+=`<p class="rbxNote">🏗️ Gebäude: ${bl.filter(([k])=>isUnl(k)).length} / ${bl.length} freigeschaltet</p><div class="clsGrid">`+bl.map(([k,t])=>{let u=unlOf(k);
+   return unlCard(t.e,t.name,u&&u[1].r,u&&u[1].p,isUnl(k),(t.kind==='office'?t.cap+' Arbeitsplatz'+(t.cap>1?'e':'')+' · 📦 '+aktienTxt(stockSlotsOf(k)):bedsText(t.cap)),!u)}).join('')+'</div>';
+  let wl=[...Object.entries(KINDS).map(([k,w])=>[k,w.e,w.name,w.info]),...Object.entries(SPECIALS).map(([k,w])=>[k,w.e,w.name,w.info])];
+  h+=`<p class="rbxNote">👷 Mitarbeiter: ${wl.filter(([k])=>isUnl(k)).length} / ${wl.length} freigeschaltet</p><div class="clsGrid">`+wl.map(([k,e,n,info])=>{let u=unlOf(k);
+   return unlCard(e,n,u&&u[1].r,u&&u[1].p,isUnl(k),info,!u)}).join('')+'</div>';
+ }else if(shopTab==='designs'){
+  h=`<div class="rbxRow" data-design="1" style="--g:linear-gradient(90deg,#7b5cff,#ff5cc8)">${packArt(DESIGN_PACK)}
+   <div class="info"><div class="nm">Design-Pack</div><div class="ds">Ein zufälliger Hintergrund in 4 Seltenheiten · Doppelt = <b>+8 💎</b> zurück</div></div>
+   <button class="rbxPrice ${meta.diamonds<DESIGN_PACK.cost?'poor':''}" data-design="1">💎 ${DESIGN_PACK.cost}</button></div>
+   <p class="rbxNote">Meine Designs (${meta.cosmetics.length} / ${Object.keys(BG_DESIGNS).length}) – antippen zum Ausrüsten:</p><div class="bgGrid">`+
+   Object.entries(BG_DESIGNS).map(([id,d])=>{let owned=meta.cosmetics.includes(id);
+    return `<div class="bgCard ${meta.equippedBg===id?'equipped':''}" data-bg="${id}" style="background:${d.grad};${owned?'':'filter:grayscale(1) brightness(.55)'}">${owned?'':'<span class="lockdot">🔒</span>'}<span>${d.e} ${d.name}</span></div>`}).join('')+'</div>';
+ }else{
+  h=`<div class="rbxRow" style="--g:linear-gradient(90deg,#1fae4c,#7be585)"><div class="packArt" style="--pg:linear-gradient(160deg,#d9f99d,#84cc16)"><span class="em" style="margin:0">⛺</span></div>
+   <div class="info"><div class="nm">Gratis-Zelt</div><div class="ds">Jedes Spiel startet direkt mit einem Zelt auf deinem Grundstück</div></div>
+   <button class="rbxPrice ${meta.diamonds<FREE_TENT_COST&&!meta.freeTent?'poor':''}" id="buyFreeTent" ${meta.freeTent?'disabled':''}>${meta.freeTent?'✓ Gekauft':'💎 '+FREE_TENT_COST}</button></div>`;
+ }
+ $('shopBody').innerHTML=h;
+ $('shopBody').querySelectorAll('[data-pack]').forEach(el=>el.onclick=e=>{e.stopPropagation();openPackScreen('class',el.dataset.pack)});
+ $('shopBody').querySelectorAll('[data-design]').forEach(el=>el.onclick=e=>{e.stopPropagation();openPackScreen('design')});
+ $('shopBody').querySelectorAll('[data-bg]').forEach(el=>el.onclick=()=>{
   let id=el.dataset.bg;
-  if(!meta.cosmetics.includes(id)){toast('🔒 Das Design hast du noch nicht – öffne ein Pack!');return}
-  meta.equippedBg=id;saveMeta();applyBg(id);renderShop();toast('🎨 Design ausgerüstet!');
+  if(!meta.cosmetics.includes(id)){toast('🔒 Das Design hast du noch nicht – öffne ein Design-Pack!');return}
+  meta.equippedBg=id;saveMeta();applyBg(id);renderShop();sfx('pop');toast('🎨 Design ausgerüstet!');
  });
+ if($('buyFreeTent'))$('buyFreeTent').onclick=e=>{e.stopPropagation();
+  if(meta.freeTent)return;if(meta.diamonds<FREE_TENT_COST){toast('Nicht genug Diamanten! 💎');return}
+  meta.diamonds-=FREE_TENT_COST;meta.freeTent=true;saveMeta();sfx('buy');renderShop();toast('⛺ Gratis-Zelt für jeden Spielstart gesichert!');
+ };
 }
-$('buyFreeTent').onclick=()=>{
- if(meta.freeTent||meta.diamonds<FREE_TENT_COST)return;
- meta.diamonds-=FREE_TENT_COST;meta.freeTent=true;saveMeta();renderShop();toast('⛺ Gratis-Zelt für den nächsten Spielstart gesichert!');
-};
-$('buyPack').onclick=()=>{
- if(meta.diamonds<PACK_COST){toast('Nicht genug Diamanten!');return}
- meta.diamonds-=PACK_COST;
- let pool=Object.keys(BG_DESIGNS),tot=pool.reduce((s,id)=>s+RARITY_W[BG_DESIGNS[id].rarity],0),r=Math.random()*tot,got=pool[0];
- for(let id of pool){let w=RARITY_W[BG_DESIGNS[id].rarity];if(r<w){got=id;break}r-=w}
- let d=BG_DESIGNS[got],dup=meta.cosmetics.includes(got);
- if(!dup)meta.cosmetics.push(got);else meta.diamonds+=8;
+document.querySelectorAll('#shopTabs button').forEach(b=>b.onclick=()=>{shopTab=b.dataset.tab;renderShop();$('shopBody').scrollTop=0});
+
+// ===== Pack öffnen =====
+const PO_N=[1,5,10];
+let po={kind:'class',pack:'holz',ni:0,busy:false};
+const poItem=()=>po.kind==='design'?DESIGN_PACK:PACKS[po.pack];
+const tutFree=()=>tutOn()&&po.kind==='class'&&po.pack==='holz';
+const giftFree=()=>po.kind==='class'&&((meta.freePacks||{})[po.pack]||0)>0;
+function openPackScreen(kind,pk){
+ po.kind=kind;if(pk)po.pack=pk;po.busy=false;
+ if(kind==='design')po.ni=0;
+ $('poResults').classList.add('hidden');$('poOddsList').classList.add('hidden');$('poStage').classList.remove('hidden');
+ $('poCountBox').classList.toggle('hidden',kind==='design');
+ renderPackScreen();$('packOpen').classList.remove('hidden');
+}
+function renderPackScreen(){
+ let it=poItem(),n=PO_N[po.ni],c=it.cost*n;
+ $('poTitle').textContent=it.name+' öffnen!';
+ $('poArt').innerHTML=packArt(it);
+ let free=tutFree()||giftFree();if(free){po.ni=0;n=1;c=0}
+ $('poCountBox').classList.toggle('hidden',po.kind==='design'||free);
+ $('poN').textContent=n+'x';$('poPrice').textContent=free?'GRATIS':c;$('poDia').textContent=meta.diamonds;
+ $('poGo').disabled=po.busy;$('poGo').classList.toggle('poor',meta.diamonds<c);
+ if(po.kind==='class'){let o=packOdds(po.pack);
+  $('poOddsList').innerHTML=POOL_IDS().sort((a,b)=>o[b]-o[a]).map(id=>{let c=poolInfo(id);return `<span style="--rc:${RAR[c.r].c}">${c.e} ${c.name} <b>${pctTxt(o[id]/100)}</b></span>`}).join('');
+ }else{let tot=Object.values(BG_DESIGNS).reduce((a,d)=>a+RARITY_W[d.rarity],0);
+  $('poOddsList').innerHTML=Object.values(BG_DESIGNS).map(d=>`<span style="--rc:${RAR[d.rarity].c}">${d.e} ${d.name} <b>${pctTxt(RARITY_W[d.rarity]/tot)}</b></span>`).join('');}
+}
+$('poMinus').onclick=()=>{if(po.busy)return;po.ni=Math.max(0,po.ni-1);renderPackScreen()};
+$('poPlus').onclick=()=>{if(po.busy)return;po.ni=Math.min(PO_N.length-1,po.ni+1);renderPackScreen()};
+$('poOddsBtn').onclick=()=>$('poOddsList').classList.toggle('hidden');
+$('poClose').onclick=()=>{if(po.busy)return;$('packOpen').classList.add('hidden');renderShop()};
+function drawPack(){
+ if(po.kind==='design'){
+  let id=pickWeighted(Object.entries(BG_DESIGNS).map(([k,d])=>[k,RARITY_W[d.rarity]])),d=BG_DESIGNS[id],dup=meta.cosmetics.includes(id);
+  if(dup)meta.diamonds+=8;else meta.cosmetics.push(id);
+  return {e:d.e,name:d.name,r:d.rarity,txt:'Hintergrund-Design',badge:dup?'Doppelt · +8 💎':'NEU!'};
+ }
+ let o=packOdds(po.pack),id=po.force||pickWeighted(Object.entries(o));po.force=null;
+ if(UNLOCKS[id]){let u=UNLOCKS[id],inf=poolInfo(id);meta.unlocked=meta.unlocked||[...START_UNLOCKS];
+  if(meta.unlocked.includes(u.key)){meta.diamonds+=RAR[u.r].ref;return {e:inf.e,name:inf.name,r:u.r,txt:inf.txt,badge:'Schon frei · +'+RAR[u.r].ref+' 💎'}}
+  meta.unlocked.push(u.key);return {e:inf.e,name:inf.name,r:u.r,txt:inf.txt,badge:'NEU!'}}
+ let c=CLASSES[id];
+ meta.classes=meta.classes||{};let n=(meta.classes[id]||0)+1;meta.classes[id]=n;
+ let badge,lv=Math.min(n,CLASS_MAX);
+ if(n===1)badge='NEU!';else if(n<=CLASS_MAX)badge='Stufe '+n+'!';else{meta.diamonds+=RAR[c.r].ref;badge='Max · +'+RAR[c.r].ref+' 💎'}
+ return {e:c.e,name:c.name,r:c.r,txt:perkText(c.type,c.v*lv),badge};
+}
+$('poGo').onclick=()=>{
+ if(po.busy)return;
+ let it=poItem(),tf=tutFree(),gf=!tf&&giftFree(),free=tf||gf,n=po.kind==='design'||free?1:PO_N[po.ni],cost=free?0:it.cost*n;
+ if(tf)po.force='b_garage';
+ if(gf){meta.freePacks[po.pack]--;if(!meta.freePacks[po.pack])delete meta.freePacks[po.pack]}
+ if(meta.diamonds<cost){toast('Nicht genug Diamanten! Dir fehlen '+(cost-meta.diamonds)+' 💎');return}
+ meta.diamonds-=cost;
+ let res=[];for(let i=0;i<n;i++)res.push(drawPack());
+ questEvent('pack',n);
  saveMeta();
- let rn={common:'Häufig',rare:'Selten',epic:'Episch',legendary:'🌟 LEGENDÄR!'}[d.rarity];
- $('packReveal').innerHTML=`<div class="bgCard" style="background:${d.grad};height:80px;margin-top:8px">${d.e} ${d.name}</div><p class="bsmall" style="text-align:center">${rn}${dup?' · Schon vorhanden (+8 💎 zurück)':''}</p>`;
- renderShop();
+ if(po.kind==='design'&&res[0].badge==='NEU!'){}
+ po.busy=true;$('poGo').disabled=true;$('poDia').textContent=meta.diamonds;
+ $('poResults').classList.add('hidden');$('poOddsList').classList.add('hidden');$('poStage').classList.remove('hidden');
+ let art=$('poArt').firstElementChild;art.classList.add('shake');sfx('shake');
+ setTimeout(()=>{
+  $('poFlash').classList.remove('go');void $('poFlash').offsetWidth;$('poFlash').classList.add('go');
+  $('poStage').classList.add('hidden');
+  res.sort((a,b)=>RAR[b.r].i-RAR[a.r].i);
+  $('poResults').innerHTML=res.map((r,i)=>`<div class="resCard r-${r.r}" style="--rc:${RAR[r.r].c};animation-delay:${i*.12}s${r.r==='secret'?','+(i*.12)+'s':''}"><span class="bd">${r.badge}</span>
+   <div class="ce">${r.e}</div><div class="cn">${r.name}</div><div class="cr">${RAR[r.r].n}</div><div class="cv">${r.txt}</div></div>`).join('');
+  $('poResults').classList.remove('hidden');
+  let best=res[0];sfx('reveal',RAR[best.r].i);if(RAR[best.r].i>=3)toast((best.r==='secret'?'🌈 GEHEIM! ':best.r==='mythic'?'🔥 MYTHISCH! ':'🌟 LEGENDÄR! ')+best.e+' '+best.name);
+  po.busy=false;renderPackScreen();$('poTitle').textContent=n>1?n+' Karten gezogen!':'Gezogen!';
+ },1100);
 };
-$('lobbyShopBtn').onclick=()=>{renderShop();$('lobbyScreen').classList.add('hidden');$('shopScreen').classList.remove('hidden')};
+// Andere Tabs desselben Browsers (z. B. Duo-Partner) ändern die gespeicherten Daten – dann neu laden
+window.addEventListener('storage',e=>{if(e.key!=='bb_meta')return;meta=loadMeta();
+ if(!$('lobbyScreen').classList.contains('hidden'))$('lobbyDia').textContent=meta.diamonds;
+ if(!$('shopScreen').classList.contains('hidden'))renderShop()});
+
+// ===== Tutorial: läuft nur beim allerersten Start. Pfeile zeigen, was zu tun ist – alles andere ist gesperrt. =====
+const tut={on:false,i:0,el:null,timer:null,scrolled:false};
+function tutOn(){return tut.on}
+const shown=id=>!$(id).classList.contains('hidden');
+const TUT=[
+ {t:'👋 Willkommen bei <b>BörsenBoss</b>! Ich bin Bert und zeige dir in ein paar Schritten, wie du zum Börsen-Boss wirst.',btn:'Los geht\'s!'},
+ {t:'🎁 Als Startgeschenk bekommst du ein <b>Holz-Pack</b>. Öffne den <b>Shop</b>!',sel:'#lobbyShopBtn',done:()=>shown('shopScreen')},
+ {t:'In Packs stecken neue <b>Gebäude</b>, <b>Mitarbeiter</b> und <b>Klassen</b> mit Boni. Klicke auf das <b>Holz-Pack</b> – es ist gratis!',sel:'.rbxRow[data-pack="holz"]',done:()=>shown('packOpen')},
+ {t:'Drück auf <b>ÖFFNEN</b>!',sel:'#poGo',done:()=>shown('poResults')&&!po.busy},
+ {t:'🏚️ Du hast das <b>Garagen-Büro</b> freigeschaltet! In Büros arbeiten deine Mitarbeiter. Am Anfang hast du nur ein Zelt – alles Weitere bekommst du aus Packs.',sel:'#poResults',btn:'Weiter'},
+ {t:'Schließe den Pack-Bildschirm.',sel:'#poClose',done:()=>!shown('packOpen')},
+ {t:'Und jetzt den Shop schließen.',sel:'#shopBack',done:()=>!shown('shopScreen')},
+ {t:'Starte dein erstes Spiel: <b>Einzelspieler</b>!',sel:'#lobbyPlayBtn',done:()=>shown('startScreen')},
+ {t:'Für den Anfang ist <b>Einfach</b> perfekt.',sel:'[data-diff="easy"]',done:()=>started},
+ {t:'💰 Das ist dein <b>Kontostand</b>. Damit bezahlst du Gebäude, Mitarbeiter und Aktien.',sel:'#cashBox',btn:'Weiter'},
+ {t:'Wechsle zu deinem <b>Grundstück</b>.',sel:'#tabLand',done:()=>view==='land'},
+ {t:'⛺ Hier steht dein <b>Zelt</b>. Darin hat 1 Mitarbeiter ein Bett.',sel:()=>{let b=buildings.find(b=>b.type==='tent');return b&&document.querySelector(`#map .tile[data-x="${b.x}"][data-y="${b.y}"]`)},btn:'Weiter'},
+ {t:'Wähle im Baumenü das <b>Garagen-Büro</b>.',sel:'.tool[data-t="garage"]',done:()=>tool==='garage'||buildings.some(b=>b.type==='garage')},
+ {t:'Klicke auf die markierte <b>Wiese</b>, um das Büro zu bauen.',sel:()=>document.querySelector(`#map .tile[data-x="${tutSpot().x}"][data-y="${tutSpot().y}"]`),pre:()=>{if(tool!=='garage'){tool='garage';renderLand()}},done:()=>buildings.some(b=>b.type==='garage')},
+ {t:'👷 Ein <b>Bewerber</b> wartet schon auf dich. Stell ihn ein!',sel:'[data-hire="0"]',pre:()=>{tool=null;if(applicants[0]!=='allround'){applicants=['allround'];}renderLand()},done:()=>staff.length>0},
+ {t:'Mitarbeiter verdienen nur Geld, wenn du <b>Aktien</b> besitzt. Jedes Büro mit Mitarbeiter gibt dir <b>Aktien-Plätze</b> – je mehr ⭐ Sterne das Büro hat, desto mehr. Ab zur <b>Börse</b>!',sel:'#tabMarket',done:()=>view==='market'},
+ {t:'Wähle die günstige Aktie <b>PennyStart</b>.',sel:'.stock[data-id="penny"]',done:()=>selected==='penny'},
+ {t:'Und jetzt <b>kaufen</b>!',sel:'#buy',done:()=>stocks.some(s=>s.id==='penny'&&s.shares)},
+ {t:'🎉 Geschafft! Alle 2,5 Sekunden ist <b>Zahltag</b>: Aktien und Team bringen Geld, Gehälter werden abgezogen.',sel:'#incBox',btn:'Weiter'},
+ {t:'📈 Kurse schwanken – kauf günstig, verkauf teuer! Mit mehr Geld baust du weitere Büros & Häuser oder verbesserst sie: mehr Sterne = mehr Aktien-Plätze.',btn:'Weiter'},
+ {t:'🏁 Wenn du fertig bist, drück auf <b>Beenden</b>. Je besser du gespielt hast und je schwerer der Modus, desto mehr <b>💎 Diamanten</b> gibt es – damit kaufst du neue Packs!',sel:'#endGameBtn',btn:'Verstanden!'},
+ {t:'Viel Spaß, Börsen-Boss! 💰',btn:'Spielen!'}
+];
+// Freies Feld fürs Tutorial-Büro (neben dem Zelt)
+function tutSpot(){for(const [x,y] of [[4,3],[5,3],[4,4],[3,3],[4,2]])if(!buildings.some(b=>b.x===x&&b.y===y))return {x,y};return {x:0,y:0}}
+function tutTarget(st){if(!st.sel)return null;let el=typeof st.sel==='function'?st.sel():document.querySelector(st.sel);return el&&el.getClientRects().length?el:null}
+function startTut(){tut.on=true;tut.i=0;$('tut').classList.remove('hidden');tutShow();clearInterval(tut.timer);tut.timer=setInterval(tutTick,120)}
+function tutShow(){let st=TUT[tut.i];if(st.pre)st.pre();
+ $('tutText').innerHTML=st.t;$('tutNext').classList.toggle('hidden',!st.btn);$('tutNext').textContent=st.btn||'';
+ $('tutStep').textContent=(tut.i+1)+' / '+TUT.length;tut.scrolled=false;tutTick()}
+function tutGo(){sfx('blip');tut.i++;if(tut.i>=TUT.length){endTut();return}tutShow()}
+function endTut(){tut.on=false;clearInterval(tut.timer);$('tut').classList.add('hidden');meta.tutorialDone=true;
+ meta.unlocked=meta.unlocked||[...START_UNLOCKS];if(!meta.unlocked.includes('garage'))meta.unlocked.push('garage');saveMeta();
+ if(started)renderLand();if(shown('shopScreen'))renderShop()}
+function tutTick(){
+ if(!tut.on)return;let st=TUT[tut.i];
+ if(st.done&&st.done()){tutGo();return}
+ let el=tutTarget(st),hole=$('tutHole'),bub=$('tutBubble'),arr=$('tutArrow'),W=innerWidth,H=innerHeight;tut.el=el;
+ if(!el){hole.style.display='none';arr.style.display='none';$('tutDim').style.display='block';
+  bub.style.left=Math.max(8,(W-bub.offsetWidth)/2)+'px';bub.style.top=Math.max(8,(H-bub.offsetHeight)/2)+'px';return}
+ if(!tut.scrolled){tut.scrolled=true;let r0=el.getBoundingClientRect();if(r0.top<60||r0.bottom>H-60)el.scrollIntoView({block:'center'})}
+ let r=el.getBoundingClientRect(),p=7;
+ $('tutDim').style.display='none';
+ Object.assign(hole.style,{display:'block',left:(r.left-p)+'px',top:(r.top-p)+'px',width:(r.width+2*p)+'px',height:(r.height+2*p)+'px'});
+ let bw=bub.offsetWidth,bh=bub.offsetHeight,gap=72,below=r.bottom+p+gap+bh<H||r.top-p-gap-bh<0;
+ let top=below?r.bottom+p+gap:r.top-p-gap-bh;top=Math.max(8,Math.min(H-bh-8,top));
+ bub.style.left=Math.max(8,Math.min(W-bw-8,r.left+r.width/2-bw/2))+'px';bub.style.top=top+'px';
+ arr.style.display='block';arr.classList.toggle('up',below);
+ arr.style.left=(r.left+r.width/2-28)+'px';arr.style.top=(below?r.bottom+p+6:r.top-p-62)+'px';
+}
+$('tutNext').onclick=()=>{let st=TUT[tut.i];if(st&&st.btn)tutGo()};
+$('tutSkip').onclick=()=>{if(confirm('Tutorial überspringen? Das Garagen-Büro bekommst du trotzdem geschenkt.'))endTut()};
+// Alles außer dem markierten Element (und der Sprechblase) ist während des Tutorials gesperrt
+['click','mousedown','pointerdown','dblclick','dragstart','contextmenu','keydown'].forEach(ev=>document.addEventListener(ev,e=>{
+ if(!tut.on)return;
+ if(e.target.closest&&e.target.closest('#tutBubble'))return;
+ let st=TUT[tut.i];
+ if(ev!=='keydown'&&!st.btn&&tut.el&&tut.el.contains(e.target))return;
+ e.stopPropagation();e.preventDefault();if(ev==='click')sfx('deny');
+},true));
+addEventListener('resize',()=>{if(tut.on)tutTick()});
+addEventListener('scroll',()=>{if(tut.on)tutTick()},true);
+
+// Blutmond-Timer im Menü (läuft nur, solange man nicht spielt)
+let bloodWas=null;
+function bloodTick(){
+ let inMenu=!$('titleBg').classList.contains('hidden'),b=bloodInfo();
+ $('bloodBadge').classList.toggle('hidden',$('lobbyScreen').classList.contains('hidden'));
+ $('titleBg').classList.toggle('blood',b.active);
+ $('bloodBadge').classList.toggle('active',b.active);
+ $('bloodTitle').textContent=b.active?'🩸 BLUTMOND!':'Blutmond';
+ $('bloodTime').textContent=b.active?'noch '+mmss(b.left)+' – neue Spiele werden rot':'in '+(b.left>=3600?'60:00':mmss(b.left));
+ if(bloodWas===false&&b.active){sfx('bloodmoon');if(inMenu)toast('🩸 Der Blutmond geht auf! Spiele, die du jetzt startest, werden Blutmond-Spiele.')}
+ bloodWas=b.active;
+}
+setInterval(bloodTick,1000);
+new MutationObserver(()=>$('bloodBadge').classList.toggle('hidden',$('lobbyScreen').classList.contains('hidden'))).observe($('lobbyScreen'),{attributes:true,attributeFilter:['class']});
+
+// ===== Tägliche Belohnungen & Quests =====
+const dateKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const todayKey=()=>dateKey(new Date());
+const yesterdayKey=()=>{let d=new Date();d.setDate(d.getDate()-1);return dateKey(d)};
+const secToMidnight=()=>{let n=new Date(),m=new Date(n);m.setHours(24,0,0,0);return Math.round((m-n)/1000)};
+const hms=s=>Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+// 7-Tage-Kalender: wer einen Tag auslässt, fängt wieder bei Tag 1 an
+const DAILY=[{d:5},{d:10},{pack:'holz'},{d:20},{pack:'bronze'},{d:35},{pack:'silber',d:50}];
+const dailyTxt=r=>[r.pack?PACKS[r.pack].e+' '+PACKS[r.pack].name:'',r.d?'💎 '+r.d:''].filter(Boolean).join(' + ');
+function dailyState(){
+ let dl=meta.daily||{last:null,streak:0},t=todayKey();
+ if(dl.last===t)return {can:false,streak:dl.streak,idx:(dl.streak-1)%7,claimedInCycle:(dl.streak-1)%7+1,lost:false};
+ let cont=dl.last===yesterdayKey(),streak=cont?dl.streak:0;
+ return {can:true,streak,idx:streak%7,claimedInCycle:streak%7,lost:!cont&&dl.streak>0};
+}
+function claimDaily(){
+ let ds=dailyState();if(!ds.can)return;
+ let r=DAILY[ds.idx];meta.daily={last:todayKey(),streak:ds.streak+1};
+ if(r.d)meta.diamonds+=r.d;
+ if(r.pack){meta.freePacks=meta.freePacks||{};meta.freePacks[r.pack]=(meta.freePacks[r.pack]||0)+1}
+ saveMeta();sfx(r.pack?'upgrade':'sell');if(r.d)setTimeout(()=>sfx('diamond'),300);
+ toast('🎁 Tag '+(ds.idx+1)+': '+dailyTxt(r)+(r.pack?' – liegt im Shop bereit!':''));renderRewards();
+}
+// Quests: jeden Tag 3 neue (leicht, mittel, schwer) – für alle gleich, weil sie aus dem Datum ausgewürfelt werden
+const QUESTS={
+ buy:   {t:'Kaufe {n} Aktien',                 n:[3,6,10],    r:[5,9,14], e:'🛒'},
+ sellProfit:{t:'Verkaufe {n} Aktien mit Gewinn',n:[1,2,4],    r:[6,10,15],e:'📈'},
+ build: {t:'Baue {n} Gebäude',                 n:[2,4,7],     r:[5,9,14], e:'🏗️'},
+ hire:  {t:'Stelle {n} Mitarbeiter ein',       n:[2,3,5],     r:[5,9,14], e:'👷'},
+ merge: {t:'Mache {n} Gebäude-Upgrades',       n:[1,2,4],     r:[7,11,16],e:'✨'},
+ earn:  {t:'Verdiene {n} € an Zahltagen',      n:[300,1000,3000],r:[6,10,16],e:'💰'},
+ minute:{t:'Spiele {n} Minuten',               n:[5,12,25],   r:[5,9,14], e:'⏱️'},
+ night: {t:'Erlebe {n} Nächte',                n:[1,2,4],     r:[5,9,14], e:'🌙'},
+ ad:    {t:'Schalte {n}× Werbung',             n:[1,3,6],     r:[4,8,12], e:'📣'},
+ pack:  {t:'Öffne {n} Packs',                  n:[1,3,6],     r:[4,8,12], e:'🎁'},
+ finish:{t:'Beende {n} Spiel(e) mit Belohnung',n:[1,1,2],     r:[8,8,15], e:'🏁'}
+};
+function seededRand(str){let h=2166136261;for(const c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return ()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
+function ensureQuests(){
+ let t=todayKey();if(meta.quests&&meta.quests.date===t)return false;
+ let rnd=seededRand('bb'+t),ids=Object.keys(QUESTS).sort(()=>rnd()-.5);
+ meta.quests={date:t,list:[0,1,2].map(tier=>({id:ids[tier],tier,prog:0,claimed:false}))};saveMeta();return true;
+}
+const questGoal=q=>QUESTS[q.id].n[q.tier],questReward=q=>QUESTS[q.id].r[q.tier];
+const SINGULAR=[['Aktien','Aktie'],['Gebäude-Upgrades','Gebäude-Upgrade'],['Minuten','Minute'],['Nächte','Nacht'],['Packs','Pack'],['Spiel(e)','Spiel']];
+function questText(q){let g=questGoal(q),t=QUESTS[q.id].t.replace('{n}',q.id==='earn'?g.toLocaleString('de-DE'):g);
+ if(g===1)SINGULAR.forEach(([a,b])=>t=t.replace(a,b));return t.replace('Spiel(e)','Spiele')}
+function questEvent(ev,amount=1){
+ try{
+  ensureQuests();let ch=false;
+  for(const q of meta.quests.list){if(q.id!==ev||q.claimed)continue;let g=questGoal(q),was=q.prog>=g;
+   q.prog=Math.min(g,q.prog+amount);ch=true;
+   if(!was&&q.prog>=g){sfx('level');toast('📜 Quest geschafft: '+questText(q)+' – hol dir '+questReward(q)+' 💎 im Menü ab!');addNews('📜 Quest geschafft: '+questText(q)+'!','good')}}
+  if(ch)saveMeta();
+ }catch(e){}
+}
+function claimQuest(i){
+ ensureQuests();let q=meta.quests.list[i];if(!q||q.claimed||q.prog<questGoal(q))return;
+ q.claimed=true;meta.diamonds+=questReward(q);saveMeta();sfx('sell');setTimeout(()=>sfx('diamond'),250);
+ toast('📜 +'+questReward(q)+' 💎 für „'+questText(q)+'“');renderRewards();
+}
+const rewardsPending=()=>{ensureQuests();return dailyState().can||meta.quests.list.some(q=>!q.claimed&&q.prog>=questGoal(q))};
+let rewTab='daily',dailyShown=false;
+function openRewards(tab){rewTab=tab||rewTab;$('lobbyScreen').classList.add('hidden');$('bloodBadge').classList.add('hidden');renderRewards();$('rewardScreen').classList.remove('hidden')}
+function renderRewards(){
+ ensureQuests();
+ $('rewDia').textContent=meta.diamonds;
+ document.querySelectorAll('#rewTabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===rewTab));
+ let h='';
+ if(rewTab==='daily'){
+  let ds=dailyState();
+  h=`<p class="rbxNote">🔥 Serie: <b>${ds.can?ds.streak:ds.streak} ${(ds.can?ds.streak:ds.streak)===1?'Tag':'Tage'}</b>${ds.lost?' · Du hast einen Tag verpasst – die Serie startet neu!':''}<br>
+   ${ds.can?'Deine heutige Belohnung wartet auf dich!':'Nächste Belohnung in <b class="rewCd">'+hms(secToMidnight())+'</b>'}</p><div class="dailyGrid">`+
+   DAILY.map((r,i)=>{let st=i<ds.claimedInCycle&&!(ds.can&&i===ds.idx)?'done':(ds.can&&i===ds.idx?'today':'');
+    return `<div class="dCard ${st} ${i===6?'big':''}"><div class="dDay">Tag ${i+1}</div><div class="dIco">${r.pack?PACKS[r.pack].e:'💎'}</div><div class="dTxt">${dailyTxt(r)}</div>
+     ${st==='today'?'<button class="rbxPrice" id="claimDaily">Abholen!</button>':st==='done'?'<div class="dOk">✓</div>':''}</div>`}).join('')+'</div>';
+ }else{
+  h=`<p class="rbxNote">Jeden Tag gibt es 3 neue Quests. Neue Quests in <b class="rewCd">${hms(secToMidnight())}</b></p>`+
+   meta.quests.list.map((q,i)=>{let g=questGoal(q),done=q.prog>=g,pc=Math.round(q.prog/g*100),Q=QUESTS[q.id];
+    return `<div class="rbxRow qRow" style="--g:${['linear-gradient(90deg,#1fae4c,#6ee86e)','linear-gradient(90deg,#1d6fd6,#4cc9ff)','linear-gradient(90deg,#7b2cbf,#c77dff)'][q.tier]}">
+     <div class="qIco">${Q.e}</div><div class="info"><div class="nm" style="font-size:18px">${questText(q)}</div>
+     <div class="qBar"><i style="width:${pc}%"></i><span>${q.id==='earn'?Math.floor(q.prog).toLocaleString('de-DE'):Math.floor(q.prog)} / ${g.toLocaleString('de-DE')}</span></div>
+     <div class="ds">${['Leicht','Mittel','Schwer'][q.tier]}</div></div>
+     ${q.claimed?'<button class="rbxPrice" disabled>✓ Erledigt</button>':`<button class="rbxPrice" data-q="${i}" ${done?'':'disabled'}>💎 ${questReward(q)}</button>`}</div>`}).join('');
+ }
+ $('rewBody').innerHTML=h;
+ if($('claimDaily'))$('claimDaily').onclick=claimDaily;
+ $('rewBody').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>claimQuest(+b.dataset.q));
+}
+document.querySelectorAll('#rewTabs button').forEach(b=>b.onclick=()=>{rewTab=b.dataset.tab;renderRewards()});
+$('rewBack').onclick=()=>{$('rewardScreen').classList.add('hidden');showLobby()};
+$('lobbyRewardsBtn').onclick=()=>openRewards(dailyState().can?'daily':'quests');
+setInterval(()=>{
+ if(!$('rewardScreen').classList.contains('hidden'))document.querySelectorAll('.rewCd').forEach(e=>e.textContent=hms(secToMidnight()));
+ if(!$('lobbyScreen').classList.contains('hidden'))$('rewDot').classList.toggle('hidden',!rewardsPending());
+},1000);
+
+// ===== 1 gegen 1: jeder spielt sein eigenes Spiel, wer zuerst das Ziel-Vermögen hat, gewinnt =====
+// Nach dem Start wird aus dem Gruppen-Objekt "duo" ein eigenes "vs" – so läuft das Spiel für jeden wie ein Solo-Spiel.
+let vs=null;
+const VS_BONUS=1.2;
+function startVersus(d,role){
+ vs={chan:d.chan,role,target:d.target,oppW:START,oppDay:1,over:false,claim:0,oppClaim:0,lastSeen:Date.now()};
+ d.chan.onmessage=e=>handleVsMsg(e.data);
+ duo=null;
+}
+function vsSend(m){if(vs)try{vs.chan.postMessage({...m,from:vs.role})}catch(e){}}
+function handleVsMsg(m){
+ if(!vs||m.from===vs.role)return;
+ vs.lastSeen=Date.now();
+ if(m.t==='vsProg'){vs.oppW=m.w;vs.oppDay=m.day;vs.oppHidden=!!m.hidden;vsUI()}
+ else if(m.t==='vsVis'){vs.oppHidden=!!m.hidden}
+ else if(m.t==='vsResult'){if(!vs.over)finishVersus(!m.iWon,m.iWon?'oppWon':(vs.claim?'reached':'oppGaveUp'))}
+ else if(m.t==='vsWin'){vs.oppClaim=m.ts;vs.oppW=Math.max(vs.oppW,m.w||0);if(!vs.claim&&!vs.over)finishVersus(false,'reached')}
+ else if(m.t==='vsGiveUp'||m.t==='leave'){if(!vs.over){toast(m.bankrupt?'💀 Dein Gegner ist pleite – du gewinnst!':'🏳️ Dein Gegner hat aufgegeben – du gewinnst!');finishVersus(true,m.bankrupt?'oppBankrupt':'oppGaveUp')}}
+}
+function vsCheck(){
+ if(!vs||vs.over||vs.claim||vs.oppClaim||!started)return;
+ let w=wealth();if(w<vs.target)return;
+ vs.claim=Date.now();vsSend({t:'vsWin',ts:vs.claim,w});
+ // kurz warten, falls der Gegner im selben Moment das Ziel erreicht hat – wer früher war, gewinnt
+ setTimeout(()=>{if(!vs||vs.over)return;let win=!vs.oppClaim||vs.oppClaim>vs.claim||(vs.oppClaim===vs.claim&&vs.role==='host');finishVersus(win,win?'reached':'oppFaster')},700);
+}
+function vsUI(){
+ let on=!!vs&&started;$('vsBar').classList.toggle('hidden',!on);if(!on)return;
+ let me=Math.max(0,wealth()),op=Math.max(0,vs.oppW),T=vs.target;
+ $('vsTarget').textContent=euro(T).replace(',00','');
+ $('vsMeVal').textContent=euro(me);$('vsOppVal').textContent=euro(op);
+ $('vsMeFill').style.width=Math.min(100,me/T*100)+'%';$('vsOppFill').style.width=Math.min(100,op/T*100)+'%';
+ $('vsBar').classList.toggle('lead',me>op);$('vsBar').classList.toggle('behind',op>me);
+}
+function finishVersus(win,why){
+ if(!vs||vs.over)return;vs.over=true;
+ let r=calcReward();
+ if(why==='giveup'){r.total=0}
+ else{if(r.short){r.short=false;r.total=r.raw}if(win)r.total=Math.round(r.total*VS_BONUS)}
+ r.vs={win,why,target:vs.target,oppW:vs.oppW,base:r.raw};
+ vsSend({t:'vsResult',iWon:win}); // der Gegner bekommt immer das passende Gegen-Ergebnis
+ finishGame(r,true);
+}
+document.addEventListener('visibilitychange',()=>{if(vs&&!vs.over)vsSend({t:'vsVis',hidden:document.hidden})});
+addEventListener('beforeunload',()=>{if(vs&&!vs.over)vsSend({t:'vsGiveUp'});if(duo)try{duoSend({t:'leave',gid:duo.gid});roomGone()}catch(e){}});
+function leaveVs(){if(!vs)return;if(!vs.over)vsSend({t:'vsGiveUp'});try{vs.chan.close()}catch(e){}vs=null;$('vsBar').classList.add('hidden')}
+
+// ===== Spiel beenden: Diamanten je nach Leistung & Schwierigkeit =====
+// Belohnung richtet sich nach der Spielzeit (nicht mehr direkt nach dem Vermögen – das wuchs mit den Diamanten immer schneller).
+// Ziel: Schwer, 20 Minuten gut gespielt ≈ 1.500–1.800 💎
+const END_PER_MIN={easy:19,normal:38,hard:75,hardcore:112}; // Diamanten pro Spielminute (Verhältnis 1 : 2 : 4 : 6)
+const END_MAX_MIN=60;          // höchstens 60 Minuten zählen pro Spiel
+const END_FULL_WEALTH=100000;  // ab diesem Vermögen gibt es den vollen Leistungs-Faktor
+const END_MIN=300;                                     // mindestens 5 Minuten spielen
+const boughtCount=()=>Math.max(boughtSet.size,stocks.filter(s=>s.ever).length);
+function calcReward(){
+ let w=Math.max(0,wealth()),mins=Math.floor(playSec/60),cm=Math.min(END_MAX_MIN,playSec/60),rate=END_PER_MIN[diffKey],
+  // Leistung: ×0,3 beim Startgeld, ×1,0 ab 100.000 € Vermögen (logarithmisch dazwischen)
+  perf=.3+.7*Math.max(0,Math.min(1,Math.log10(Math.max(1,w)/START)/Math.log10(END_FULL_WEALTH/START))),
+  sB=boughtCount(),rB=rebirths,bonusPct=Math.min(10,sB)+Math.min(10,rB*5),
+  base=Math.round(cm*rate),raw=Math.round(cm*rate*perf*(1+bonusPct/100)),short=playSec<END_MIN;
+ return {w,mins,secs:playSec,cm,rate,perf,base,sB,rB,bonusPct,raw,total:short?0:raw,short,diff:diffKey};
+}
+
+function showEnd(r){
+ let Dd=DIFF[r.diff];
+ $('endSub').textContent=Dd.e+' '+Dd.name+' · '+r.mins+' Min. '+String(r.secs%60).padStart(2,'0')+' Sek. gespielt';
+ $('endTable').innerHTML=(r.short?`<div style="background:#fff3f3;border-color:#ffc9c9"><span>⏱️ Unter 5 Minuten gespielt – dafür gibt es noch keine Diamanten.</span></div>`:'')+
+  `<div><span>⏱️ Spielzeit ${String(Math.round(r.cm*10)/10).replace('.',',')} Min. × ${r.rate} 💎 (${Dd.e} ${Dd.name})${r.cm>=END_MAX_MIN?' – max. '+END_MAX_MIN+' Min.':''}</span><b>${r.base} 💎</b></div>
+  <div><span>💰 Leistung: Vermögen ${euro(r.w)} (voll ab ${euro(END_FULL_WEALTH).replace(',00','')})</span><b>× ${r.perf.toFixed(2).replace('.',',')}</b></div>
+  <div><span>📈 ${r.sB} verschiedene Aktien (+1 % je Aktie, max. 10 %) · ♻️ ${r.rB} Rebirths (+5 % je Rebirth, max. 10 %)</span><b>+${r.bonusPct} %</b></div>`;
+ let V=r.vs;
+ $('endLogo').textContent=V?(V.win?'🏆':'😢'):'🏁';$('endTitle').textContent=V?(V.win?'Gewonnen!':'Verloren!'):'Spiel beendet!';
+ $('endScreen').classList.toggle('vsWin',!!V&&V.win);$('endScreen').classList.toggle('vsLose',!!V&&!V.win);
+ if(V){
+  let why={reached:'Du hast als Erster '+euro(V.target)+' Vermögen erreicht!',oppFaster:'Dein Gegner war um Haaresbreite schneller.',oppGaveUp:'Dein Gegner hat aufgegeben.',oppWon:'Dein Gegner hat zuerst '+euro(V.target)+' Vermögen erreicht.',oppBankrupt:'Dein Gegner ist pleite gegangen.',giveup:'Du hast aufgegeben.'}[V.why]||(V.win?'':'Dein Gegner hat zuerst '+euro(V.target)+' Vermögen erreicht.');
+  if(!V.win&&V.why==='reached')why='Dein Gegner hat zuerst '+euro(V.target)+' Vermögen erreicht.';
+  $('endSub').textContent='⚔️ 1 gegen 1 · '+why;
+  $('endTable').innerHTML=`<div><span>🧑 Dein Vermögen</span><b>${euro(r.w)}</b></div><div><span>⚔️ Gegner</span><b>${euro(V.oppW)}</b></div>`+
+   (V.why==='giveup'||V.why==='bankrupt'?'<div style="background:#fff3f3;border-color:#ffc9c9"><span>'+(V.why==='bankrupt'?'💀 Wer pleite geht, bekommt keine Diamanten.':'🏳️ Wer aufgibt, bekommt keine Diamanten.')+'</span></div>':
+   `<div><span>💎 Normale Belohnung (Vermögen + Bonus)</span><b>+${V.base} 💎</b></div>`+(V.win?`<div style="background:#fff7cc;border-color:#ffe066"><span>🏆 Sieger-Bonus +20 %</span><b>+${r.total-V.base} 💎</b></div>`:''));
+ }
+ ['gameOverScreen','startScreen'].forEach(id=>$(id).classList.add('hidden'));
+ $('endScreen').classList.remove('hidden');sfx(V&&!V.win?'bad':'fanfare');if(r.total>0)setTimeout(()=>sfx('diamond'),900);
+ let t0=performance.now(),dur=900;(function step(t){let k=Math.min(1,(t-t0)/dur);$('endTotal').textContent=Math.round(r.total*k);if(k<1)requestAnimationFrame(step)})(t0);
+}
+function finishGame(r,award){
+ started=false;
+ if(award&&r.total>0){meta.diamonds+=r.total;saveMeta();questEvent('finish');addNews('🏁 Spiel beendet – '+r.total+' 💎 verdient!','good')}
+ if(award&&duo)duoSend({t:'end',r});
+ showEnd(r);
+}
+$('endGameBtn').onclick=()=>{
+ if(!started)return;
+ if(vs&&!vs.over){if(!confirm('🏳️ Duell aufgeben?\n\nDein Gegner gewinnt und du bekommst keine Diamanten.'))return;vsSend({t:'vsGiveUp'});finishVersus(false,'giveup');return}
+ let r=calcReward();
+ if(!confirm('🏁 Spiel jetzt beenden?\n\n'+(r.short?'Du hast noch keine 5 Minuten gespielt – es gibt 0 💎.':'Du bekommst '+r.total+' 💎 ('+String(Math.round(r.cm*10)/10).replace('.',',')+' Min. × '+r.rate+' 💎, Leistung ×'+r.perf.toFixed(2).replace('.',',')+', Bonus +'+r.bonusPct+' %).')+'\nDer Spielstand ist danach vorbei.'))return;
+ finishGame(r,true);
+};
+$('endBack').onclick=()=>{$('endScreen').classList.add('hidden');showLobby()};
+$('lobbyShopBtn').onclick=()=>{shopTab='packs';$('bloodBadge').classList.add('hidden');renderShop();$('lobbyScreen').classList.add('hidden');$('shopScreen').classList.remove('hidden')};
 $('shopBack').onclick=()=>{$('shopScreen').classList.add('hidden');$('lobbyDia').textContent=meta.diamonds;$('lobbyScreen').classList.remove('hidden')};
-$('lobbyPlayBtn').onclick=()=>{$('lobbyScreen').classList.add('hidden');$('modeScreen').classList.remove('hidden')};
+$('lobbyPlayBtn').onclick=()=>{$('lobbyScreen').classList.add('hidden');showStart('solo')};
+$('lobbyMultiBtn').onclick=()=>{$('lobbyScreen').classList.add('hidden');$('modeScreen').classList.remove('hidden')};
+function syncSettings(){$('setMusic').textContent=Music.on?'An':'Aus';$('setMusic').classList.toggle('on',Music.on);$('setVol').value=Music.vol}
+$('lobbySettingsBtn').onclick=()=>{syncSettings();$('tsSettings').classList.remove('hidden')};
+$('lobbyCreditsBtn').onclick=()=>$('tsCredits').classList.remove('hidden');
+$('setMusic').onclick=async()=>{if(Music.on)musicStop();else await musicStart();savePref('bb_music',Music.on?'1':'0');syncSettings()};
+$('setVol').oninput=e=>{setMusicVol(+e.target.value);$('musicVol').value=e.target.value;savePref('bb_vol',e.target.value)};
+document.querySelectorAll('.tsPanel').forEach(p=>{p.onclick=e=>{if(e.target===p||e.target.hasAttribute('data-close'))p.classList.add('hidden')}});
+// ===== Menü-Hintergrund: Skyline, Live-Chart, Gebäude & Laufband im Spiel-Look =====
+{let sv='',x=0;const W=1200,H=300;
+ while(x<W){let bw=38+Math.random()*70,bh=70+Math.random()*200,y=H-bh,pat=Math.random()<.5?'tsWinA':'tsWinB';
+  sv+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="url(#${pat})" stroke="#1f2240" stroke-width="3"/>`;
+  if(Math.random()<.3)sv+=`<rect x="${(x+bw/2-2).toFixed(1)}" y="${(y-22).toFixed(1)}" width="4" height="22" fill="#1f2240"/>`;
+  x+=bw+3+Math.random()*12}
+ $('tsSkyline').innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice"><defs>
+  <pattern id="tsWinA" width="16" height="20" patternUnits="userSpaceOnUse"><rect width="16" height="20" fill="#5b4bb7"/><rect x="4" y="5" width="7" height="8" rx="1" fill="#ffe08a"/></pattern>
+  <pattern id="tsWinB" width="16" height="20" patternUnits="userSpaceOnUse"><rect width="16" height="20" fill="#4a3d9c"/><rect x="4" y="5" width="7" height="8" rx="1" fill="#8fa2ff" opacity=".7"/></pattern></defs>${sv}</svg>`;
+ // Gebäude aus dem Spiel auf der Wiese
+ const picks=['tent','hut','garage','house','shop','villa','office','hq','tower','castle'];
+ $('tsBuildings').innerHTML=picks.map((k,i)=>{let t=BUILD[k],sz=46+i*4.5;
+  return `<div class="bld" style="--l:${33+i*6.4}%;--b:calc(38px + ${i%2?3:9}%);--s:${sz}px;--bg:${t.bg};--dl:-${(i*.37).toFixed(2)}s" title="${t.name}">${t.e}</div>`}).join('')+
+  ['💰','💎','🪙','💰','💎','🪙'].map((e,i)=>`<div class="fx" style="--l:${34+i*10.5}%;--fs:${22+(i%3)*6}px;--t:${4.5+i%3}s;--dl:-${(i*1.3).toFixed(1)}s">${e}</div>`).join('');
+ // Laufband mit den echten Aktien
+ const tk=()=>seed.map(s0=>{let ch=(Math.random()*9-3.5);return `<span><b>${s0.symbol}</b> ${s0.name} <span class="${ch>=0?'up':'dn'}">${ch>=0?'▲ +':'▼ '}${ch.toFixed(1).replace('.',',')} %</span></span>`}).join('');
+ $('tsTicker').innerHTML=tk()+tk();
+}
+// Live-Kerzenchart: tickt nur, solange das Menü sichtbar ist
+const tsCandles=[];{let p=100;for(let i=0;i<24;i++){let o=p,c=o+(Math.random()*10-4);tsCandles.push({o,c,h:Math.max(o,c)+Math.random()*4,l:Math.min(o,c)-Math.random()*4});p=c}}
+function drawTsChart(){
+ const W=440,H=220,n=tsCandles.length,lo=Math.min(...tsCandles.map(c=>c.l))-3,hi=Math.max(...tsCandles.map(c=>c.h))+3,
+  Y=v=>H-8-(v-lo)/(hi-lo)*(H-16),cw=W/n;
+ let g='';for(let i=1;i<4;i++)g+=`<line x1="0" x2="${W}" y1="${H*i/4}" y2="${H*i/4}" stroke="#e4e7f7" stroke-width="1.5"/>`;
+ tsCandles.forEach((c,i)=>{let x=i*cw+cw/2,up=c.c>=c.o,col=up?'#22c55e':'#f43f5e';
+  g+=`<line x1="${x}" x2="${x}" y1="${Y(c.h)}" y2="${Y(c.l)}" stroke="#1f2240" stroke-width="2"/>`+
+     `<rect x="${x-cw*.32}" y="${Math.min(Y(c.o),Y(c.c))}" width="${cw*.64}" height="${Math.max(3,Math.abs(Y(c.o)-Y(c.c)))}" rx="2" fill="${col}" stroke="#1f2240" stroke-width="2"/>`});
+ let pts=tsCandles.map((c,i)=>`${i*cw+cw/2},${Y(c.c)}`).join(' ');
+ g+=`<polyline points="${pts}" fill="none" stroke="#7b5cff" stroke-width="3" stroke-linejoin="round" opacity=".55"/>`;
+ $('tsChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+ let pct=(tsCandles.at(-1).c/tsCandles[0].o-1)*100;
+ $('tsBoardPct').textContent=(pct>=0?'+':'')+pct.toFixed(1).replace('.',',')+' %';$('tsBoardPct').classList.toggle('dn',pct<0);
+}
+drawTsChart();
+setInterval(()=>{if($('titleBg').classList.contains('hidden'))return;
+ let last=tsCandles.at(-1).c,drift=last<90?3:last>160?-3:1.2,o=last,c=o+(Math.random()*10-5+drift);
+ tsCandles.push({o,c,h:Math.max(o,c)+Math.random()*4,l:Math.min(o,c)-Math.random()*4});tsCandles.shift();drawTsChart()},1400);
 $('modeBack').onclick=()=>{$('modeScreen').classList.add('hidden');showLobby()};
-$('modeCreate').onclick=()=>{$('modeScreen').classList.add('hidden');showStart()};
-$('modeJoin').onclick=()=>{$('modeScreen').classList.add('hidden');renderOpenRooms();$('joinScreen').classList.remove('hidden')};
+$('modeCreate').onclick=()=>{$('modeScreen').classList.add('hidden');showStart('duo')};
+$('modeJoin').onclick=()=>{$('modeScreen').classList.add('hidden');lobbyChan.postMessage({t:'who'});renderOpenRooms();$('joinScreen').classList.remove('hidden')};
 $('joinBack').onclick=()=>{$('joinScreen').classList.add('hidden');$('modeScreen').classList.remove('hidden')};
 $('joinGo').onclick=()=>joinDuoRoom($('joinCode').value);
 function renderOpenRooms(){
  let rooms=listOpenRooms(),ids=Object.keys(rooms);
- $('openRooms').innerHTML=ids.length?ids.map(c=>`<div class="roomRow" data-code="${c}"><span>🔑 <b>${c}</b></span><span>${DIFF[rooms[c].diff].e} ${DIFF[rooms[c].diff].name}</span></div>`).join(''):'<p class="bsmall">Keine offenen Gruppen gefunden – gib den Code manuell ein.</p>';
- document.querySelectorAll('[data-code]').forEach(el=>el.onclick=()=>joinDuoRoom(el.dataset.code));
+ let html=ids.length?ids.map(c=>{let r=rooms[c],d=DIFF[r.diff],pl=r.players||1,full=pl>=DUO_MAX;c=r.code||'';
+  return `<div class="roomRow ${full?'full':''} ${r.locked?'locked':''}" ${r.locked?'data-locked="1"':`data-code="${c}"`}>
+   <span>${r.locked?'🔒 <b>Privat</b>':'🔓 <b>Offen</b>'} · ${r.mode==='versus'?'⚔️ 1 gegen 1':'👥 Duo'}</span><span>${d.e} ${d.name}${r.mode==='versus'?' · 🏁 '+euro(r.target).replace(',00',''):''}</span>
+   <span class="pc ${full?'full':''}">👥 ${pl}/${DUO_MAX}</span><span class="go">${full?'Voll':r.locked?'Code nötig':'Beitreten ▶'}</span></div>`}).join(''):'<p class="bsmall">Keine Gruppen gefunden – erstelle eine oder gib einen Code ein.</p>';
+ if($('openRooms').dataset.h===html)return; // nur neu zeichnen, wenn sich etwas geändert hat (sonst gehen Klicks verloren)
+ $('openRooms').dataset.h=html;$('openRooms').innerHTML=html;
+ $('openRooms').querySelectorAll('.roomRow').forEach(el=>el.onclick=()=>{
+  if(el.classList.contains('full')){toast('🚫 Diese Gruppe ist voll.');return}
+  if(el.dataset.locked){toast('🔒 Diese Gruppe braucht einen Code – gib ihn unten ein.');$('joinCode').focus();return}
+  joinDuoRoom(el.dataset.code)});
 }
-function renderModeToggle(){document.querySelectorAll('#soloDuoToggle button').forEach(b=>b.classList.toggle('active',b.dataset.m===createMode))}
+
+const VS_TARGETS=[500,1000,2500,5000,10000];let vsTarget=1000;
+function renderModeToggle(){
+ document.querySelectorAll('#soloDuoToggle button').forEach(b=>b.classList.toggle('active',b.dataset.m===createMode));
+ $('vsTargetRow').classList.toggle('hidden',createMode!=='versus');
+ $('vsTargets').innerHTML=VS_TARGETS.map(t=>`<button type="button" class="vsT ${t===vsTarget?'on':''}" data-t="${t}">${euro(t).replace(',00','')}</button>`).join('');
+ $('vsTargets').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{vsTarget=+b.dataset.t;renderModeToggle()});
+}
 document.querySelectorAll('#soloDuoToggle button').forEach(b=>b.onclick=()=>{createMode=b.dataset.m;renderModeToggle()});
 $('startBack').onclick=()=>{$('startScreen').classList.add('hidden');showLobby()};
 
 function newGame(k){
  diffKey=k;D=DIFF[k];
- stocks=newStocks();cash=START;day=1;selected='nova';feedItems=[];st=newStats();({buildings,staff}=newLand());tool=null;selB=null;nextBid=2;loan=null;bankBlock=0;lastBankMode=null;credit=0;rollTimer=0;applicants=[];specials=[];specHouse={};rebirths=0;dayTimer=DAY_TIME;rerollHires();buildAdButtons();
+ stocks=newStocks();cash=START+perk('start');day=1;selected='nova';feedItems=[];st=newStats();({buildings,staff}=newLand());tool=null;selB=null;nextBid=2;loan=null;bankBlock=0;lastBankMode=null;credit=0;rollTimer=0;applicants=[];specials=[];specHouse={};rebirths=0;dayTimer=DAY_TIME;playSec=0;boughtSet=new Set();night=false;fullMoon=false;nightTimer=0;rerollHires();buildAdButtons();
  if(meta.freeTent)buildings.push({id:nextBid++,type:'tent',x:2,y:0,value:0});
  $('diffPill').textContent=D.e+' '+D.name;$('diffPill').style.background=D.color;
- $('startScreen').classList.add('hidden');started=true;updateDuoLandUI();
+ $('startScreen').classList.add('hidden');$('titleBg').classList.add('hidden');started=true;bloodGame=duo&&duo.role==='host'&&duo.blood!==undefined?duo.blood:bloodInfo().active;updateDuoLandUI();nightUI();
+ if(bloodGame){addNews('🩸 Blutmond-Spiel! Dieses Spiel wurde während des Blutmonds gestartet – die Nächte sind blutrot.','bad');setTimeout(()=>toast('🩸 Blutmond-Spiel!'),900)}
  addNews('🎮 Neues Spiel auf '+D.e+' '+D.name+' – viel Erfolg!');setView('market');toast(D.e+' '+D.name+' – los geht\'s!');
 }
-function showStart(){
- duo=null;started=false;createMode='solo';renderModeToggle();
+function showStart(mode){
+ $('startBlood').classList.toggle('hidden',!bloodInfo().active);
+ duo=null;started=false;createMode=mode||'solo';renderModeToggle();$('titleBg').classList.remove('hidden');
  $('diffs').innerHTML=Object.entries(DIFF).map(([k,d])=>`<button class="diff" data-diff="${k}" style="--c:${d.color}"><span class="de">${d.e}</span><b>${d.name}</b><small>${d.desc}</small>
-  <span class="dtags"><span>${d.vol<1?'📊 ruhige Kurse':d.vol<1.7?'📊 starke Schwankungen':'📊 wilde Schwankungen'}</span><span>${d.crisis?'⚠️ Krisen':'✅ keine Krisen'}</span><span>${d.loans?'🏦 Kredite':'🚫 keine Kredite'}</span><span>${d.ads?'📣 Werbung':'🚫 keine Werbung'}</span><span>${d.manualDay?'⏭️ Tag selbst schalten':'⏳ Tag alle 5 Min.'}</span>${d.luck<1?'<span>🍀 10 % mehr Pech</span>':''}<span>${d.cost>1?'💸 Preise +'+Math.round((d.cost-1)*100)+' %, Ertrag −'+Math.round((1-d.inc)*100)+' %':'💸 normale Preise'}</span>${d.loseAt?'<span>💀 Pleite unter '+euro(d.loseAt)+'</span>':''}</span></button>`).join('');
- document.querySelectorAll('[data-diff]').forEach(b=>b.onclick=()=>{if(createMode==='duo')createDuoRoom(b.dataset.diff);else newGame(b.dataset.diff)});
+  <span class="dtags"><span>${d.vol<1?'📊 ruhige Kurse':d.vol<1.7?'📊 starke Schwankungen':'📊 wilde Schwankungen'}</span><span>${d.crisis?'⚠️ Krisen':'✅ keine Krisen'}</span><span>${d.loans?'🏦 Kredite':'🚫 keine Kredite'}</span><span>${d.ads?'📣 Werbung':'🚫 keine Werbung'}</span><span>${d.manualDay?'⏭️ Tag selbst schalten':'⏳ Tag alle 5 Min.'}</span>${d.luck<1?'<span>🍀 10 % mehr Pech</span>':''}<span>${d.cost>1?'💸 Preise +'+Math.round((d.cost-1)*100)+' %, Ertrag −'+Math.round((1-d.inc)*100)+' %':'💸 normale Preise'}</span>${d.loseAt?'<span>💀 Pleite unter '+euro(d.loseAt)+'</span>':''}<span>🌕 Vollmond ${Math.round(FULLMOON[k].p*100)} % · Glück ×${String(FULLMOON[k].l).replace('.',',')}</span></span></button>`).join('');
+ document.querySelectorAll('[data-diff]').forEach(b=>b.onclick=()=>{if(createMode==='duo'||createMode==='versus')createDuoRoom(b.dataset.diff,createMode);else newGame(b.dataset.diff)});
  $('startScreen').classList.remove('hidden');
 }
 $('reset').onclick=()=>{if(started&&!confirm('Möchtest du wirklich neu starten?'))return;showLobby()};
@@ -1260,12 +2246,12 @@ function takeLoan(i){
  if(st.seconds<BANK_OPEN){toast('Die Bank ist noch nicht offen.');return}
  let l=LOANS[i],amt=loanAmount(l);if(credit<l.need){toast('🔒 Die Bank vertraut dir noch nicht genug für den '+l.name+'.');return}
  if(amt<10){toast('Dein Vermögen ist zu klein für einen Kredit.');return}
- loan={...l,amount:amt,owe:Math.round(amt*(1+l.rate)*100)/100,left:LOAN_TIME};cash+=amt;
+ loan={...l,amount:amt,owe:Math.round(amt*(1+l.rate)*100)/100,left:LOAN_TIME};cash+=amt;sfx('sell');
  addNews('🏦 '+l.name+' über '+euro(amt)+' aufgenommen – '+euro(loan.owe)+' in 1:30 zurückzahlen!','trade');toast('🏦 +'+euro(amt)+' von der Bank!');bump('cashBox');render();
 }
 function repayLoan(){
  if(!loan)return;if(cash<loan.owe){toast('Nicht genug Geld zum Zurückzahlen!');return}
- cash-=loan.owe;credit++;addNews('✅ Kredit über '+euro(loan.amount)+' zurückgezahlt ('+euro(loan.owe-loan.amount)+' Zinsen).','good');toast('✅ Kredit zurückgezahlt!');loan=null;render();
+ cash-=loan.owe;credit++;sfx('buy');addNews('✅ Kredit über '+euro(loan.amount)+' zurückgezahlt ('+euro(loan.owe-loan.amount)+' Zinsen).','good');toast('✅ Kredit zurückgezahlt!');loan=null;render();
 }
 // Kredit fällig: erst Bargeld, dann verkauft die Bank deine Aktien (billigste zuerst). Reicht es nicht → Bank-Sperre.
 function loanDue(){
@@ -1277,11 +2263,11 @@ function loanDue(){
  toast('😠 Pleite! Die Bank sperrt dich für 3 Minuten.');cash=0;loan=null;bankBlock=BANK_BLOCK;credit=0;
 }
 // Jede Sekunde: 3 % des Kurses jeder Aktie + Verdienst der Mitarbeiter gutschreiben, Gehälter abziehen
-setInterval(()=>{
+function secTick(){
  if(!started)return;
  if(duo&&duo.role==='guest'){
   // Gast: Aktien, Tag, Krisen & Bank kommen vom Host – wir kümmern uns nur um unser eigenes Team/Grundstück
-  rollTimer++;if(rollTimer>=HIRE_ROLL){rollTimer=0;rerollHires()}
+  playSec++;rollTimer++;if(rollTimer>=HIRE_ROLL){rollTimer=0;rerollHires()}
   if(checkLose())return;
   renderStats();renderStatPanel();updateTools();
   if(view==='land')renderTeam();
@@ -1291,28 +2277,31 @@ setInterval(()=>{
  stocks.forEach(wobble);
  // Krisen (Schwer/Hardcore): selten kostet eine eigene Aktie ein paar Sekunden lang Geld
  stocks.forEach(s=>{if(s.crisis>0){s.crisis--;if(!s.crisis)addNews('😮‍💨 Die Krise bei '+s.name+' ist vorbei.','good')}});
- if(D.crisis&&Math.random()<D.crisis){let own=stocks.filter(s=>s.shares&&!s.crisis);
+ if(D.crisis&&Math.random()<D.crisis*(1-cut('crisis'))/moonLuck()){let own=stocks.filter(s=>s.shares&&!s.crisis);
   if(own.length){let s=own[Math.floor(Math.random()*own.length)];s.crisis=3+Math.floor(Math.random()*6);
-   addNews('📉 Krise bei '+s.name+'! Kostet dich '+s.crisis+' Sek. lang Geld.','bad');toast('📉 Krise bei '+s.name+'!')}}
+   sfx('crisis');addNews('📉 Krise bei '+s.name+'! Kostet dich '+s.crisis+' Sek. lang Geld.','bad');toast('📉 Krise bei '+s.name+'!')}}
  let before=staff.length,loanBefore=!!loan,ownedBefore=ownedCount();
  if(!duo){if(loan){loan.left--;if(loan.left===20||loan.left===10)toast('⏰ Noch '+loan.left+' Sekunden für deinen Kredit! ('+euro(loan.owe)+')');if(loan.left<=0)loanDue()}
  if(bankBlock>0)bankBlock--;}
- st.seconds++;let w=wealth();st.peak=Math.max(st.peak,w);st.wealth.push(w);if(st.wealth.length>120)st.wealth.shift();
+ st.seconds++;playSec++;if(playSec%60===0)questEvent('minute');
+ if(vs&&!vs.over){vsSend({t:'vsProg',w:wealth(),day,hidden:document.hidden});vsCheck();vsUI();
+  if(!vs.oppHidden&&Date.now()-vs.lastSeen>45000){toast('📴 Dein Gegner ist nicht mehr da – du gewinnst!');finishVersus(true,'oppGaveUp');return}}let w=wealth();st.peak=Math.max(st.peak,w);st.wealth.push(w);if(st.wealth.length>120)st.wealth.shift();
  rollTimer++;if(rollTimer>=HIRE_ROLL){rollTimer=0;rerollHires()}
- if(!D.manualDay){dayTimer--;if(dayTimer<=0){nextDay();toast('☀️ Tag '+day+' – der Börsentag ist automatisch weitergelaufen!')}}
+ if(night){nightTimer--;if(nightTimer<=0)endNight()}
+ else if(!D.manualDay){dayTimer--;if(dayTimer<=0)startNight()}
  if(checkLose())return;
  if(staff.length!==before){render();toast('😢 Ein Mitarbeiter hat gekündigt!')}
  else if(loanBefore!==!!loan||ownedBefore!==ownedCount())render();
  else{renderStats();renderStatPanel();updateTools();renderBank();if(view==='land')renderTeam();else{liveMarket();renderDetail();renderHoldings()}}
  if(duo&&duo.role==='host'){broadcastState();duoSend({t:'land',buildings,staff})}
-},1000);
+}
 // Zahltag: alle 2,5 Sekunden gibt es Geld (Aktien + Team), Gehälter werden dabei abgezogen
-setInterval(()=>{
+function payTick(){
  if(!started)return;
  let before=staff.length,mm=moneyMult(),team=staffEarn()*PAY_EVERY*mm;
  if(duo&&duo.role==='guest'){
   // Gast: Aktienertrag rechnet der Host; wir tragen nur unser eigenes Team-Gehalt per Delta bei
-  cashDelta(team);st.team+=team;
+  cashDelta(team);st.team+=team;if(team>0)questEvent('earn',team);
   while(staff.length&&cash<salary()*PAY_EVERY)fireWorst('kein Geld fürs Gehalt!');
   let pay=salary()*PAY_EVERY;cashDelta(-pay);st.paid+=pay;
   let net=team-pay;if(net)floatText((net>0?'+':'')+euro(net),net<0);
@@ -1322,7 +2311,7 @@ setInterval(()=>{
   return;
  }
  let inc=incomePerSec()*PAY_EVERY*mm;
- cash+=inc+team;st.earned+=inc;st.team+=team;
+ cash+=inc+team;st.earned+=inc;st.team+=team;if(inc+team>0)questEvent('earn',inc+team);
  let gems=rollDiamonds();
  // Gehälter zahlen – reicht das Geld nicht, kündigt der schwächste Mitarbeiter
  while(staff.length&&cash<salary()*PAY_EVERY)fireWorst('kein Geld fürs Gehalt!');
@@ -1332,7 +2321,17 @@ setInterval(()=>{
  if(staff.length!==before||gems){render();if(staff.length!==before)toast('😢 Ein Mitarbeiter hat gekündigt!')}
  else{renderStats();renderTrade();renderStatPanel();updateTools();renderDia();if(view==='land')renderTeam()}
  if(duo&&duo.role==='host')broadcastState();
-},PAY_EVERY*1000);
+}
+// Takt-Geber: Browser bremsen Timer in Hintergrund-Tabs stark aus (bei 2 Tabs ist immer einer versteckt).
+// Darum zählt ein Web-Worker den Takt (wird nicht gebremst), und verpasste Sekunden/Zahltage werden nachgeholt.
+const TICK={sec:performance.now(),pay:performance.now()};
+function tickDriver(){
+ let now=performance.now(),n=0;
+ while(now-TICK.sec>=1000&&n<60){TICK.sec+=1000;n++;secTick()}
+ while(now-TICK.pay>=PAY_EVERY*1000&&n<90){TICK.pay+=PAY_EVERY*1000;n++;payTick()}
+}
+try{const src='setInterval(()=>postMessage(0),250)';const tw=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));tw.onmessage=tickDriver}catch(e){}
+setInterval(tickDriver,250);
 window.addEventListener('resize',()=>{drawLine($('chart'),stock().history.slice(-60),stock().color);renderStatPanel()});
 
 // ===== Entspannte Hintergrundmusik – live im Browser erzeugt (Web Audio), keine Datei nötig =====
@@ -1389,15 +2388,99 @@ function musicStop(){
  if(!Music.ctx)return;let c=Music.ctx;Music.master.gain.setTargetAtTime(0,c.currentTime,.4);
  setTimeout(()=>{if(!Music.on)c.suspend()},1800);
 }
-function musicUI(){$('musicBtn').textContent=Music.on?'🎵 An':'🎵 Aus';$('musicBtn').classList.toggle('on',Music.on);$('musicBtn').parentElement.classList.toggle('playing',Music.on)}
+function musicUI(){if($('setMusic'))syncSettings();$('musicBtn').textContent=Music.on?'🎵 An':'🎵 Aus';$('musicBtn').classList.toggle('on',Music.on);$('musicBtn').parentElement.classList.toggle('playing',Music.on)}
 const savePref=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},loadPref=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-$('musicBtn').onclick=()=>{Music.on?musicStop():musicStart();savePref('bb_music',Music.on?'1':'0')};
+$('musicBtn').onclick=async()=>{if(Music.on)musicStop();else await musicStart();savePref('bb_music',Music.on?'1':'0')};
 $('musicVol').oninput=e=>{setMusicVol(+e.target.value);savePref('bb_vol',e.target.value)};
 {let v=loadPref('bb_vol');if(v!==null){$('musicVol').value=v;Music.vol=+v}}
 // Browser erlauben Ton erst nach einem Klick: war die Musik an, startet sie beim ersten Klick wieder
-if(loadPref('bb_music')==='1')document.addEventListener('pointerdown',function f(e){document.removeEventListener('pointerdown',f);if(!Music.on&&e.target.id!=='musicBtn')musicStart()});
+if(loadPref('bb_music')==='1')document.addEventListener('pointerdown',function f(e){document.removeEventListener('pointerdown',f);if(!Music.on&&e.target.id!=='musicBtn'&&e.target.id!=='setMusic')musicStart()});
 
-render();showLobby();
+// ===== Soundeffekte – alles live im Browser erzeugt (Web Audio), keine Dateien nötig =====
+const Sfx={ctx:null,out:null,on:loadPref('bb_sfx')!=='0',vol:loadPref('bb_sfxvol')!==null?+loadPref('bb_sfxvol'):.5,last:{}};
+function sfxCtx(){
+ if(!Sfx.ctx){let c=Sfx.ctx=new (window.AudioContext||window.webkitAudioContext)();
+  Sfx.out=c.createGain();let lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2800;lp.Q.value=.4; // nimmt die Schärfe raus
+  let dl=c.createDelay(),fb=c.createGain(),wet=c.createGain();dl.delayTime.value=.19;fb.gain.value=.28;wet.gain.value=.22; // leichter Hall
+  Sfx.out.connect(lp);lp.connect(c.destination);lp.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(c.destination)}
+ if(Sfx.ctx.state==='suspended')Sfx.ctx.resume();
+ Sfx.out.gain.value=Sfx.vol;return Sfx.ctx;
+}
+// Ein Ton mit kurzer Hüllkurve (optional mit Tonhöhen-Rutsch f2)
+function sTone(f,t,dur,o={}){
+ let c=Sfx.ctx,os=c.createOscillator(),g=c.createGain(),v=o.vol??.25;
+ os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.f2)os.frequency.exponentialRampToValueAtTime(o.f2,t+dur);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+(o.att||.02));g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ os.connect(g);g.connect(Sfx.out);os.start(t);os.stop(t+dur+.02);
+}
+// Rauschen (für Klicks, Rumpeln, Whoosh), gefiltert
+function sNoise(t,dur,o={}){
+ let c=Sfx.ctx,len=Math.max(1,Math.floor(c.sampleRate*dur)),buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0);
+ for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+ let src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),v=o.vol??.2;
+ src.buffer=buf;f.type=o.ft||'highpass';f.frequency.setValueAtTime(o.f||1000,t);if(o.f2)f.frequency.exponentialRampToValueAtTime(o.f2,t+dur);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+(o.att||.005));g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ src.connect(f);f.connect(g);g.connect(Sfx.out);src.start(t);src.stop(t+dur+.02);
+}
+const arp=(notes,t,step,o)=>notes.forEach((f,i)=>sTone(f,t+i*step,o.dur||.18,o));
+const SFX={
+ click:t=>{sTone(700,t,.06,{vol:.035,att:.004,f2:560})},
+ hover:t=>{sTone(1100,t,.05,{vol:.012,att:.01})},
+ blip:t=>{sTone(523,t,.25,{vol:.07});sTone(784,t+.1,.35,{vol:.06})},
+ deny:t=>{sTone(260,t,.14,{type:'triangle',vol:.05,f2:220})},
+ error:t=>{sTone(330,t,.22,{type:'triangle',vol:.07,f2:300});sTone(262,t+.16,.3,{type:'triangle',vol:.06})},
+ buy:t=>{ // weiches "Ka-Tsching": kleines Klacken + zwei warme Glöckchen
+  sNoise(t,.04,{vol:.05,ft:'lowpass',f:1800});
+  sTone(1047,t+.05,.5,{type:'triangle',vol:.09});sTone(1319,t+.12,.7,{vol:.08});sTone(1568,t+.12,.6,{vol:.03})},
+ sell:t=>{arp([784,988,1175],t,.09,{type:'triangle',vol:.07,dur:.45})},
+ ad:t=>{sNoise(t,.45,{vol:.04,ft:'bandpass',f:300,f2:1400,att:.15});sTone(587,t+.25,.35,{vol:.06});sTone(784,t+.37,.45,{vol:.06})},
+ viral:t=>{SFX.ad(t);arp([659,784,988,1175],t+.45,.09,{type:'triangle',vol:.06,dur:.5})},
+ build:t=>{sTone(170,t,.3,{vol:.18,f2:90,att:.01});sNoise(t,.12,{vol:.04,ft:'lowpass',f:500});sTone(659,t+.16,.4,{type:'triangle',vol:.05});sTone(880,t+.24,.5,{vol:.05})},
+ pop:t=>{sTone(440,t,.14,{vol:.08,f2:620})},
+ upgrade:t=>{arp([523,659,784,1047],t,.1,{type:'triangle',vol:.07,dur:.6});sTone(1319,t+.42,.9,{vol:.04})},
+ level:t=>{arp([659,784,988],t,.09,{type:'triangle',vol:.07,dur:.45})},
+ hire:t=>{sTone(659,t,.6,{vol:.09});sTone(880,t+.14,.8,{vol:.09})},
+ bad:t=>{sTone(440,t,.4,{type:'triangle',vol:.06});sTone(349,t+.22,.6,{type:'triangle',vol:.06})},
+ demolish:t=>{sNoise(t,.6,{vol:.08,ft:'lowpass',f:700,f2:120,att:.03});sTone(110,t,.5,{vol:.16,f2:55})},
+ diamond:t=>{[1319,1568,1760,2093].forEach((f,i)=>sTone(f,t+i*.08,.5,{vol:.035}))},
+ crisis:t=>{sTone(440,t,.5,{type:'triangle',vol:.06,f2:370});sTone(349,t+.35,.7,{type:'triangle',vol:.06,f2:311})},
+ day:t=>{sTone(523,t,1.4,{vol:.07});sTone(784,t+.05,1.3,{vol:.04});sTone(1047,t+.1,1.1,{vol:.02})},
+ gameover:t=>{[392,349,330].forEach((f,i)=>sTone(f,t+i*.4,.5,{type:'triangle',vol:.07}));sTone(262,t+1.2,1.4,{type:'triangle',vol:.07})},
+ rebirth:t=>{sTone(220,t,1.2,{vol:.08,f2:660,att:.2});arp([523,659,784,1047,1319],t+.6,.12,{type:'triangle',vol:.06,dur:.7})},
+ bloodmoon:t=>{sTone(98,t,2.4,{type:'triangle',vol:.12,att:.4});sTone(147,t+.2,2.2,{vol:.07,att:.4});sTone(117,t+.4,2.2,{vol:.07,att:.4});sNoise(t,1.6,{vol:.04,ft:'lowpass',f:300,att:.5})},
+ night:t=>{sTone(196,t,1.8,{vol:.06,att:.3});sTone(294,t+.15,1.7,{vol:.05,att:.3});sTone(392,t+.3,1.6,{vol:.04,att:.3})},
+ fullmoon:t=>{SFX.night(t);arp([784,988,1175,1568],t+.4,.14,{vol:.05,dur:1});SFX.diamond(t+1)},
+ fanfare:t=>{arp([523,659,784],t,.16,{type:'triangle',vol:.07,dur:.4});[523,659,784,1047].forEach(f=>sTone(f,t+.5,1.4,{type:'triangle',vol:.05}))},
+ shake:t=>{for(let i=0;i<9;i++)sNoise(t+i*.11,.1,{vol:.02+i*.004,ft:'lowpass',f:300+i*30,att:.02})},
+ reveal:(t,r=0)=>{ // je seltener das Beste im Pack, desto schöner der Klang
+  sNoise(t,.5,{vol:.05,ft:'bandpass',f:300,f2:2000,att:.12});
+  if(r<=1){sTone(784,t+.2,.7,{type:'triangle',vol:.07});sTone(1175,t+.25,.6,{vol:.03});return}
+  if(r===2){arp([659,784,988],t+.2,.1,{type:'triangle',vol:.07,dur:.7});return}
+  if(r===3){arp([523,659,784,1047],t+.2,.12,{type:'triangle',vol:.06,dur:.7});[784,1047,1319].forEach(f=>sTone(f,t+.75,1.4,{vol:.04}));SFX.diamond(t+.8);return}
+  arp([523,587,659,784,880,1047,1175,1319],t+.2,.09,{type:'triangle',vol:.05,dur:.6});
+  [523,784,1047,1319].forEach(f=>sTone(f,t+.95,2,{vol:.04}));SFX.diamond(t+1);SFX.diamond(t+1.4);
+ }
+};
+function sfx(name,arg){
+ if(!Sfx.on||!SFX[name])return;
+ let now=performance.now();if(Sfx.last[name]&&now-Sfx.last[name]<45)return;Sfx.last[name]=now; // kein Doppel-Ton
+ try{let c=sfxCtx();SFX[name](c.currentTime+.01,arg)}catch(e){}
+}
+function sfxUI(){
+ $('sfxBtn').textContent=Sfx.on?'🔊':'🔇';$('sfxBtn').title=Sfx.on?'Soundeffekte an':'Soundeffekte aus';
+ if($('setSfx')){$('setSfx').textContent=Sfx.on?'An':'Aus';$('setSfx').classList.toggle('on',Sfx.on);$('setSfxVol').value=Sfx.vol}
+}
+function sfxToggle(){Sfx.on=!Sfx.on;savePref('bb_sfx',Sfx.on?'1':'0');sfxUI();if(Sfx.on)sfx('pop')}
+$('sfxBtn').onclick=sfxToggle;$('setSfx').onclick=sfxToggle;
+$('setSfxVol').oninput=e=>{Sfx.vol=+e.target.value;savePref('bb_sfxvol',e.target.value);if(Sfx.out)Sfx.out.gain.value=Sfx.vol};
+$('setSfxVol').onchange=()=>sfx('sell');
+sfxUI();
+// Leiser Klick bei jedem Knopf, Kachel, Aktie …; Hover-Ton im Hauptmenü
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button,.stock,.tile,.rbxRow,.bgCard,.roomRow,.tool'))sfx('click')});
+document.querySelectorAll('.tsItem').forEach(b=>b.addEventListener('mouseenter',()=>sfx('hover')));
+
+render();showLobby();bloodTick();
+if(!meta.tutorialDone)startTut();
 </script>
 </body>
 </html>
